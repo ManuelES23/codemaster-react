@@ -41,7 +41,7 @@ const Portfolio = () => {
                 aria-pressed={filtro === categoria.id}
                 className={`rounded-btn px-4 py-2 text-xs font-semibold tracking-[0.08em] uppercase transition-colors ${
                   filtro === categoria.id
-                    ? "bg-brand text-fg"
+                    ? "bg-brand text-ink-0"
                     : "border border-card-border bg-card text-fg-muted hover:border-brand hover:text-brand"
                 }`}
               >
@@ -140,7 +140,7 @@ const Portfolio = () => {
               <Reveal delay={0.2} className="mt-2 flex justify-center">
                 <Link
                   to="/contacto"
-                  className="inline-block rounded-btn bg-brand px-8 py-3.5 font-medium text-fg transition-colors hover:bg-brand-hover"
+                  className="inline-block rounded-btn bg-brand px-8 py-3.5 font-medium text-ink-0 transition-colors hover:bg-brand-hover"
                 >
                   Iniciar un proyecto
                 </Link>

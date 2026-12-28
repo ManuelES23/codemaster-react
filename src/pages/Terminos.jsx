@@ -469,10 +469,10 @@ const Terminos = () => {
                 <p>
                   Sitio web:{" "}
                   <a
-                    href='https://www.codemaster.com.mx'
+                    href='https://codemaster.com.mx'
                     className='text-brand hover:text-brand-hover'
                   >
-                    www.codemaster.com.mx
+                    codemaster.com.mx
                   </a>
                 </p>
               </div>

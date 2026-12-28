@@ -227,7 +227,7 @@ Este proyecto está bajo la Licencia MIT.
 
 - Email: manuel@codemaster.com.mx
 - Teléfono: +52 668 131 6931
-- Web: www.codemaster.com.mx
+- Web: codemaster.com.mx
 
 ---
 

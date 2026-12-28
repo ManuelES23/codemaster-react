@@ -3,7 +3,7 @@
   
   <!-- Página Principal -->
   <url>
-    <loc>https://www.codemaster.com.mx/</loc>
+    <loc>https://codemaster.com.mx/</loc>
     <lastmod>2026-08-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
@@ -11,7 +11,7 @@
   
   <!-- Servicios Principal -->
   <url>
-    <loc>https://www.codemaster.com.mx/servicios</loc>
+    <loc>https://codemaster.com.mx/servicios</loc>
     <lastmod>2026-08-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -19,56 +19,56 @@
   
   <!-- Servicios Individuales -->
   <url>
-    <loc>https://www.codemaster.com.mx/servicios/desarrollo-web</loc>
+    <loc>https://codemaster.com.mx/servicios/desarrollo-web</loc>
     <lastmod>2026-08-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   
   <url>
-    <loc>https://www.codemaster.com.mx/servicios/apps-moviles</loc>
+    <loc>https://codemaster.com.mx/servicios/apps-moviles</loc>
     <lastmod>2026-08-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   
   <url>
-    <loc>https://www.codemaster.com.mx/servicios/redes-sociales</loc>
+    <loc>https://codemaster.com.mx/servicios/redes-sociales</loc>
     <lastmod>2026-08-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   
   <url>
-    <loc>https://www.codemaster.com.mx/servicios/sistemas-medida</loc>
+    <loc>https://codemaster.com.mx/servicios/sistemas-medida</loc>
     <lastmod>2026-08-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   
   <url>
-    <loc>https://www.codemaster.com.mx/servicios/licencias-microsoft</loc>
+    <loc>https://codemaster.com.mx/servicios/licencias-microsoft</loc>
     <lastmod>2026-08-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   
   <url>
-    <loc>https://www.codemaster.com.mx/servicios/consultoria-it</loc>
+    <loc>https://codemaster.com.mx/servicios/consultoria-it</loc>
     <lastmod>2026-08-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   
   <url>
-    <loc>https://www.codemaster.com.mx/servicios/diseno-grafico</loc>
+    <loc>https://codemaster.com.mx/servicios/diseno-grafico</loc>
     <lastmod>2026-08-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   
   <url>
-    <loc>https://www.codemaster.com.mx/servicios/hosting-cloud</loc>
+    <loc>https://codemaster.com.mx/servicios/hosting-cloud</loc>
     <lastmod>2026-08-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -76,7 +76,7 @@
   
   <!-- Portfolio -->
   <url>
-    <loc>https://www.codemaster.com.mx/portfolio</loc>
+    <loc>https://codemaster.com.mx/portfolio</loc>
     <lastmod>2026-08-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -84,7 +84,7 @@
   
   <!-- Nosotros / About -->
   <url>
-    <loc>https://www.codemaster.com.mx/nosotros</loc>
+    <loc>https://codemaster.com.mx/nosotros</loc>
     <lastmod>2026-08-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -92,7 +92,7 @@
   
   <!-- Contacto -->
   <url>
-    <loc>https://www.codemaster.com.mx/contacto</loc>
+    <loc>https://codemaster.com.mx/contacto</loc>
     <lastmod>2026-08-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -100,21 +100,21 @@
   
   <!-- Páginas Legales -->
   <url>
-    <loc>https://www.codemaster.com.mx/privacidad</loc>
+    <loc>https://codemaster.com.mx/privacidad</loc>
     <lastmod>2026-08-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   
   <url>
-    <loc>https://www.codemaster.com.mx/terminos</loc>
+    <loc>https://codemaster.com.mx/terminos</loc>
     <lastmod>2026-08-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   
   <url>
-    <loc>https://www.codemaster.com.mx/cookies</loc>
+    <loc>https://codemaster.com.mx/cookies</loc>
     <lastmod>2026-08-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>

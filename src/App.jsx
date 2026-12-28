@@ -18,6 +18,7 @@ import Contacto from "./pages/Contacto";
 import Privacidad from "./pages/Privacidad";
 import Terminos from "./pages/Terminos";
 import Cookies from "./pages/Cookies";
+import NoEncontrada from "./pages/NoEncontrada";
 
 function AppContent() {
   const location = useLocation();
@@ -39,6 +40,7 @@ function AppContent() {
               <Route path="/privacidad" element={<Privacidad />} />
               <Route path="/terminos" element={<Terminos />} />
               <Route path="/cookies" element={<Cookies />} />
+              <Route path="*" element={<NoEncontrada />} />
             </Routes>
           </PageTransition>
         </AnimatePresence>
@@ -48,12 +50,20 @@ function AppContent() {
   );
 }
 
+// Todo lo que va dentro del router: lo comparten el navegador y el
+// prerenderizado (entry-server.jsx).
+export function AppShell() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <AppContent />
+    </MotionConfig>
+  );
+}
+
 function App() {
   return (
     <Router>
-      <MotionConfig reducedMotion="user">
-        <AppContent />
-      </MotionConfig>
+      <AppShell />
     </Router>
   );
 }

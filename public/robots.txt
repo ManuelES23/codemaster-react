@@ -3,4 +3,4 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://www.codemaster.com.mx/sitemap.xml
+Sitemap: https://codemaster.com.mx/sitemap.xml

@@ -1,6 +1,7 @@
-import { useEffect } from "react";
+import { useContext, useEffect } from "react";
+import { SeoContext } from "./SeoContext";
 
-export const SITE_URL = "https://www.codemaster.com.mx";
+export const SITE_URL = "https://codemaster.com.mx";
 export const SITE_NAME = "CodeMaster";
 const DEFAULT_IMAGE = `${SITE_URL}/img/og-image.png`;
 
@@ -53,13 +54,27 @@ function setJsonLd(jsonLdString) {
 const Seo = ({ title, description, path = "", image, jsonLd, noIndex = false }) => {
   const jsonLdString = jsonLd ? JSON.stringify(jsonLd) : null;
 
+  // Solo al prerenderizar hay colector: los efectos no corren en el servidor.
+  const recoger = useContext(SeoContext);
+  if (recoger) {
+    recoger({
+      title,
+      description,
+      url: `${SITE_URL}${path}`,
+      image: image || DEFAULT_IMAGE,
+      jsonLd: jsonLdString,
+      noIndex,
+    });
+  }
+
   useEffect(() => {
     if (title) document.title = title;
     setMeta("name", "description", description);
     setMeta("name", "robots", noIndex ? "noindex, follow" : "index, follow");
 
     const url = `${SITE_URL}${path}`;
-    setCanonical(url);
+    if (noIndex) document.querySelector('link[rel="canonical"]')?.remove();
+    else setCanonical(url);
 
     setMeta("property", "og:title", title);
     setMeta("property", "og:description", description);

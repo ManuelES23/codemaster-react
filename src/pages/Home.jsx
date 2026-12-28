@@ -113,7 +113,7 @@ const Home = () => (
               >
                 <Link
                   to="/contacto"
-                  className="rounded-btn bg-brand px-8 py-3.5 font-medium text-fg transition-colors hover:bg-brand-hover"
+                  className="rounded-btn bg-brand px-8 py-3.5 font-medium text-ink-0 transition-colors hover:bg-brand-hover"
                 >
                   Contáctanos
                 </Link>
