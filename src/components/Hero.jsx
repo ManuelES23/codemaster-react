@@ -1,86 +1,37 @@
-import { Link } from "react-router-dom";
-import { Rocket, Award, Headphones } from "lucide-react";
-import Reveal from "../motion/Reveal";
-import Tilt3D from "../motion/Tilt3D";
-import Parallax from "../motion/Parallax";
-import LogoMarca from "./LogoMarca";
+import BotonEnlace from "./BotonEnlace";
+import { WHATSAPP_URL } from "../data/contacto";
+import Titulo from "../motion/Titulo";
+import Disco from "../motion/Disco";
 
-const badges = [
-  { icono: Rocket, texto: "Entrega rápida" },
-  { icono: Award, texto: "Calidad premium" },
-  { icono: Headphones, texto: "Soporte continuo" },
-];
-
-// Base layer of the page: no `sticky`, no pin — it's the first thing on
-// screen at load, so it doesn't need a scroll-triggered entrance either.
-// See Home.jsx for why the sections after it use SectionSlide instead of
-// the sticky-stack this used to be.
 const Hero = () => (
-  <section className="relative bg-ink-0 pt-28 pb-16 md:pt-36 md:pb-24">
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div className="grid items-center gap-12 lg:grid-cols-2">
-        <div>
-          <Reveal as="span" className="mb-5 inline-block rounded-pill border border-brand/30 bg-brand/12 px-4 py-1.5 text-xs font-semibold tracking-[0.14em] text-brand uppercase">
-            Transformación digital
-          </Reveal>
-
-          <Reveal delay={0.05}>
-            <h1 className="font-display text-4xl leading-[1.12] font-bold tracking-[-0.02em] text-fg md:text-6xl">
-              Soluciones <span className="text-brand">digitales</span><br />para tu empresa
-            </h1>
-          </Reveal>
-
-          <Reveal as="p" delay={0.12} className="mt-5 max-w-lg leading-relaxed text-fg-muted">
-            Web, aplicaciones y sistemas a medida. Desde Los Mochis, para donde haga falta.
-          </Reveal>
-
-          <Reveal delay={0.18} className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link
-              to="/servicios"
-              className="rounded-btn bg-brand px-7 py-3.5 text-center font-semibold text-fg transition-colors hover:bg-brand-hover"
-            >
-              Nuestros servicios
-            </Link>
-            <Link
-              to="/contacto"
-              className="rounded-btn border border-line-strong px-7 py-3.5 text-center font-semibold text-fg transition-colors hover:border-brand hover:text-brand"
-            >
-              Contáctanos
-            </Link>
-          </Reveal>
-
-          <Reveal delay={0.24} once={false} className="mt-10 grid grid-cols-3 gap-3">
-            {badges.map(({ icono: Icono, texto }) => (
-              <div
-                key={texto}
-                className="flex flex-col items-center gap-2 rounded-card border border-card-border bg-card px-3 py-4 text-center"
-              >
-                <Icono className="h-5 w-5 text-brand" aria-hidden="true" />
-                <span className="text-xs font-semibold text-fg">{texto}</span>
-              </div>
-            ))}
-          </Reveal>
-        </div>
-
-        <div className="relative hidden lg:block">
-          <div className="pointer-events-none absolute inset-0 overflow-visible" aria-hidden="true">
-            <Parallax offset={140} className="absolute -top-14 -right-14 h-80 w-80">
-              <div className="h-80 w-80 rounded-full bg-brand/40 blur-2xl" />
-            </Parallax>
-            <Parallax offset={70} className="absolute -bottom-16 -left-16 h-64 w-64">
-              <div className="h-64 w-64 rounded-full bg-brand/25 blur-2xl" />
-            </Parallax>
-          </div>
-
-          <Reveal delay={0.1} once={false}>
-            <Tilt3D max={12}>
-              <div className="relative rounded-panel border border-card-border bg-card p-12">
-                <LogoMarca variante="isotipo" className="mx-auto h-32" />
-              </div>
-            </Tilt3D>
-          </Reveal>
-        </div>
+  <section className="contenedor grid items-end gap-8 pt-28 md:pt-32 lg:grid-cols-2">
+    <div className="relative z-10 self-center lg:pb-[6vw]">
+      <Titulo as="h1" inmediato className="font-display text-[clamp(42px,5.4vw,76px)] leading-[1.06] font-bold tracking-[-0.025em] text-balance text-fg">
+        Tu negocio no cabe en un <span className="text-brand">sistema genérico</span>
+      </Titulo>
+      <p data-efecto="sube" data-inmediato="" style={{ "--i": 4 }} className="mt-7 max-w-[30em] text-[clamp(18px,1.5vw,21px)] text-fg-muted">
+        Diseñamos sistemas a la medida. Primero entendemos cómo trabajas, después lo construimos y
+        acompañamos a tu equipo hasta que lo use.
+      </p>
+      <div data-efecto="sube" data-inmediato="" style={{ "--i": 6 }} className="mt-9 flex flex-wrap gap-3.5">
+        <BotonEnlace href={WHATSAPP_URL}>Platiquemos por WhatsApp</BotonEnlace>
+        <BotonEnlace href="#como" tono="claro">
+          Ver cómo trabajamos
+        </BotonEnlace>
       </div>
+    </div>
+    <div className="relative flex min-h-[clamp(400px,46vw,660px)] items-end justify-center">
+      <Disco inmediato className="absolute -bottom-[12%] left-1/2 w-[min(100%,560px)] -translate-x-1/2" />
+      <img
+        src="/img/inicio/dueno-negocio.webp"
+        alt="Dueño de negocio con mandil, pensativo"
+        width="743"
+        height="1145"
+        fetchPriority="high"
+        data-efecto="figura"
+        data-inmediato=""
+        className="relative h-[clamp(400px,46vw,660px)] w-auto max-w-full object-contain object-bottom"
+      />
     </div>
   </section>
 );

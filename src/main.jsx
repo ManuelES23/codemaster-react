@@ -1,16 +1,23 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import "@fontsource/poppins/400.css";
-import "@fontsource/poppins/500.css";
-import "@fontsource/poppins/600.css";
-import "@fontsource/poppins/700.css";
-import "@fontsource/open-sans/400.css";
-import "@fontsource/open-sans/600.css";
+import { createRoot, hydrateRoot } from 'react-dom/client'
+import "@fontsource/poppins/latin-400.css";
+import "@fontsource/poppins/latin-500.css";
+import "@fontsource/poppins/latin-600.css";
+import "@fontsource/poppins/latin-700.css";
+import "@fontsource/bebas-neue/latin-400.css";
 import './index.css'
 import App from './App.jsx'
 
-createRoot(document.getElementById('root')).render(
+const raiz = document.getElementById('root')
+const app = (
   <StrictMode>
     <App />
-  </StrictMode>,
+  </StrictMode>
 )
+
+// En producción el HTML ya viene prerenderizado: se conserva, para que las
+// animaciones de entrada no empiecen dos veces. En desarrollo llega vacío, y con
+// movimiento reducido PageTransition pinta otra estructura: ahí se monta de cero.
+const reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+if (raiz.hasChildNodes() && !reducido) hydrateRoot(raiz, app)
+else createRoot(raiz).render(app)

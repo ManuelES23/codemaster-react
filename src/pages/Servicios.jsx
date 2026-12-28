@@ -1,58 +1,86 @@
 import { Link } from "react-router-dom";
 import Seo from "../components/Seo";
-import Reveal from "../motion/Reveal";
-import Velaris from "../motion/Velaris";
-import ServiciosBento from "../components/ServiciosBento";
+import BotonEnlace from "../components/BotonEnlace";
+import { WHATSAPP_URL } from "../data/contacto";
+import Titulo from "../motion/Titulo";
+
+const OTROS = [
+  ["hosting-cloud", "Hosting y nube", "Que tu página o tu sistema esté siempre disponible.", "Hosting web, servidores en la nube, respaldos y cambio desde tu proveedor actual."],
+  ["licencias-microsoft", "Licencias Microsoft", "Licencias oficiales, para empresas y particulares.", "Microsoft 365, Windows y Azure, con ayuda para instalarlas."],
+  ["consultoria-it", "Consultoría", "Alguien que revise lo que ya tienes antes de comprar más.", "Revisión de equipos y programas, seguridad y un plan de qué arreglar primero."],
+  ["diseno-grafico", "Diseño gráfico", "Que tu negocio se reconozca en todos lados.", "Logotipo, identidad y material impreso o para redes."],
+];
+
+const enlace = "font-semibold underline underline-offset-4";
 
 const Servicios = () => (
   <div className="bg-ink-0">
     <Seo
-      title="Servicios de Desarrollo Web y Tecnología | CodeMaster"
-      description="Desarrollo web, apps móviles, sistemas a medida, redes sociales, diseño gráfico, licencias Microsoft, consultoría IT y hosting cloud. Soluciones digitales para tu empresa en Los Mochis, Sinaloa."
+      title="Otros servicios: hosting, licencias y diseño | CodeMaster"
+      description="Hosting y nube, licencias Microsoft, consultoría y diseño gráfico. Servicios que acompañan a un sistema o a una página, también por separado."
       path="/servicios"
     />
-    <section className="border-b border-line bg-ink-0 pt-28 pb-14 md:pt-36 md:pb-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <p className="mb-6 text-xs font-semibold tracking-[0.14em] text-brand uppercase">
-          Servicios
-        </p>
-        <Reveal>
-          <h1 className="font-display text-4xl font-bold tracking-[-0.02em] text-fg md:text-6xl">
-            Todo lo que<br />podemos construir
-          </h1>
-        </Reveal>
-        <Reveal as="p" delay={0.2} className="mt-8 max-w-xl text-lg text-fg-muted">
-          Ocho servicios, un mismo criterio: que lo que entreguemos te sirva el lunes por la
-          mañana.
-        </Reveal>
-      </div>
+    <section className="contenedor portadilla">
+      <Titulo as="h1" inmediato className="titulo-pagina max-w-[13em]">
+        Lo demás que <span className="text-brand">también resolvemos</span>
+      </Titulo>
+      <p data-efecto="sube" data-inmediato="" style={{ "--i": 4 }} className="entrada mt-7 max-w-[32em] text-fg-muted">
+        Servicios que acompañan a un sistema o a una página. También los puedes pedir por separado.
+      </p>
     </section>
 
-    <section className="py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <ServiciosBento />
-      </div>
-    </section>
-
-    <section className="py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Velaris height="auto" className="rounded-panel">
-          <div className="flex flex-col items-center gap-4 px-6 py-20 text-center md:px-16">
-            <Reveal>
-              <h2 className="font-display text-4xl font-bold tracking-[-0.02em] text-fg md:text-5xl">
-                ¿Listo para empezar?
-              </h2>
-            </Reveal>
-            <Reveal delay={0.2} className="mt-2 flex justify-center">
-              <Link
-                to="/contacto"
-                className="inline-block rounded-btn bg-brand px-8 py-3.5 font-medium text-fg transition-colors hover:bg-brand-hover"
-              >
-                Solicitar cotización
+    <section className="corte bg-claro text-ink-0">
+      <div className="contenedor seccion">
+        {OTROS.map(([slug, titulo, frase, detalle]) => (
+          <article key={slug} className="fila traza py-9" data-efecto="traza">
+            <h2 className="subtitulo">
+              <Link to={`/servicios/${slug}`} className="hover:underline">
+                {titulo}
               </Link>
-            </Reveal>
-          </div>
-        </Velaris>
+            </h2>
+            <div>
+              <p className="font-semibold">{frase}</p>
+              <p className="mt-2.5">{detalle}</p>
+            </div>
+          </article>
+        ))}
+        <div data-efecto="traza" className="traza border-t-2 pt-10">
+          <BotonEnlace href={WHATSAPP_URL} tono="oscuro">
+            Pregunta por un servicio
+          </BotonEnlace>
+        </div>
+      </div>
+    </section>
+
+    <section className="contenedor seccion">
+      <Titulo className="titulo-seccion max-w-[14em] text-balance">¿Buscabas uno de los principales?</Titulo>
+      <div className="mt-11 grid gap-6 md:grid-cols-2">
+        <div data-efecto="carta" style={{ "--lado": -1 }} className="tarjeta elevable bg-brand text-sobre-marca">
+          <h3 className="subtitulo">Sistemas a la medida</h3>
+          <p className="mt-3 mb-6.5 font-semibold">
+            También{" "}
+            <Link to="/servicios/apps-moviles" className={enlace}>
+              aplicaciones para celular
+            </Link>
+            .
+          </p>
+          <BotonEnlace to="/servicios/sistemas-medida" tono="oscuro">
+            Ver sistemas
+          </BotonEnlace>
+        </div>
+        <div data-efecto="carta" style={{ "--i": 1 }} className="tarjeta elevable bg-claro text-ink-0">
+          <h3 className="subtitulo">Marketing digital</h3>
+          <p className="mt-3 mb-6.5">
+            También{" "}
+            <Link to="/servicios/desarrollo-web" className={enlace}>
+              páginas web y tiendas en línea
+            </Link>
+            .
+          </p>
+          <BotonEnlace to="/servicios/marketing-digital" tono="oscuro">
+            Ver marketing
+          </BotonEnlace>
+        </div>
       </div>
     </section>
   </div>

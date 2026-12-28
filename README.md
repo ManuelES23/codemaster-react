@@ -52,7 +52,7 @@ codemaster-react/
 │   │   ├── Terminos.jsx     # Términos y condiciones
 │   │   └── Cookies.jsx      # Política de cookies
 │   ├── motion/               # Primitivas de animación (framer-motion)
-│   │   ├── Reveal.jsx, Stagger.jsx, Parallax.jsx
+│   │   ├── efectos.css, useEfectos.js, Titulo.jsx, Disco.jsx, Encaje.jsx
 │   │   ├── Tilt3D.jsx        # Inclinación 3D al hover (tarjetas del bento)
 │   │   ├── CardLift.jsx      # Elevación + borde al hover (tarjetas del bento)
 │   │   └── tokens.js         # Duraciones, easing y distancias compartidas
@@ -226,8 +226,8 @@ Este proyecto está bajo la Licencia MIT.
 **CodeMaster**
 
 - Email: manuel@codemaster.com.mx
-- Teléfono: +52 668 131 6931
-- Web: www.codemaster.com.mx
+- Teléfono: +52 668 236 1072
+- Web: codemaster.com.mx
 
 ---
 

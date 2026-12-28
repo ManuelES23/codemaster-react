@@ -30,15 +30,12 @@ describe("Footer", () => {
     );
 
     expect(screen.getByTestId("ubicacion")).toHaveTextContent("/");
-    fireEvent.click(screen.getByRole("link", { name: "Desarrollo web" }));
-    expect(screen.getByTestId("ubicacion")).toHaveTextContent("/servicios/desarrollo-web");
+    fireEvent.click(screen.getByRole("link", { name: "Otros servicios" }));
+    expect(screen.getByTestId("ubicacion")).toHaveTextContent("/servicios");
   });
 
-  it("links each service to its own detail page, not the index", () => {
+  it("shows the current year and the privacy notice", () => {
     renderFooter();
-    expect(screen.getByRole("link", { name: "Desarrollo web" })).toHaveAttribute(
-      "href",
-      "/servicios/desarrollo-web"
-    );
-  });
-});
+    expect(screen.getByText(new RegExp(String(new Date().getFullYear())))).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Aviso de privacidad" })).toHaveAttribute("href", "/privacidad");
+  });});

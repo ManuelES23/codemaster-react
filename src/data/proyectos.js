@@ -1,15 +1,8 @@
-export const categorias = [
-  { id: "todos", nombre: "Todos" },
-  { id: "web", nombre: "Desarrollo web" },
-  { id: "app", nombre: "Apps móviles" },
-  { id: "sistema", nombre: "Sistemas" },
-  { id: "marketing", nombre: "Marketing digital" },
-];
-
 export const proyectos = [
   {
     slug: "orkela",
-    titulo: "Orkela — Gestión de Proyectos",
+    titulo: "Orkela, gestión de proyectos",
+    estado: "En desarrollo",
     cliente: "Producto propio",
     categoria: "sistema",
     resumen:
@@ -21,18 +14,19 @@ export const proyectos = [
     resultado:
       "Producto propio en desarrollo activo, sin landing pública todavía — estas capturas son un adelanto de cómo se ve por dentro.",
     tecnologias: ["React", "Laravel", "Tailwind CSS", "WebSockets"],
-    imagen: "/img/proyectos/orkela-login.png",
+    imagen: "/img/proyectos/orkela-dashboard.png",
     galeria: [
-      "/img/proyectos/orkela-login.png",
       "/img/proyectos/orkela-dashboard.png",
       "/img/proyectos/orkela-proyectos.png",
+      "/img/proyectos/orkela-login.png",
     ],
     url: "",
     esPlantilla: false,
   },
   {
     slug: "orkela-crops",
-    titulo: "Orkela Crops — Gestión Agrícola",
+    titulo: "Orkela Crops, gestión agrícola",
+    estado: "En desarrollo",
     cliente: "Producto propio",
     categoria: "sistema",
     resumen:
@@ -54,7 +48,24 @@ export const proyectos = [
   },
   {
     slug: "alfredo-alvarez",
-    titulo: "Sitio web — Alfredo Álvarez, Contador Público",
+    // Con `caso`, el proyecto sale en la página de inicio.
+    caso: {
+      nombre: "Alfredo Álvarez, contador público",
+      titular: ["Un contador que", "explica lo que hace"],
+      servicios: "Sitio web y redes sociales",
+      detalle: [
+        "Un sitio web que lo presenta como especialista en RESICO y CFDI 4.0.",
+        "Blog, podcast y cursos dentro del mismo sitio, y un camino directo para agendar consulta.",
+        "El manejo de sus redes sociales.",
+      ],
+      movil: "/img/proyectos/alfredo-alvarez-movil.jpg",
+      reto: "Necesitaba una presencia digital que transmitiera autoridad fiscal y convirtiera visitas en consultas.",
+      hicimos:
+        "Su sitio web como especialista en RESICO y CFDI 4.0, y el manejo de sus redes sociales.",
+      cambio: "Su sitio ya está en línea, con un camino directo para agendar consulta.",
+    },
+    titulo: "Sitio web de Alfredo Álvarez",
+    estado: "En línea",
     cliente: "Alfredo Álvarez — Contador Público",
     categoria: "web",
     resumen: "Sitio profesional para un contador público especializado en RESICO y CFDI 4.0.",
@@ -70,7 +81,8 @@ export const proyectos = [
   },
   {
     slug: "contactos-graficos",
-    titulo: "Sitio web — Contactos Gráficos",
+    titulo: "Sitio web de Contactos Gráficos",
+    estado: "Por publicar",
     cliente: "Contactos Gráficos — Publicidad y Diseño Gráfico",
     categoria: "web",
     resumen: "Sitio para una agencia de publicidad y diseño gráfico con más de 10 años de trayectoria.",
@@ -86,7 +98,6 @@ export const proyectos = [
   },
 ];
 
-export function getProyectosPorCategoria(id) {
-  if (id === "todos") return proyectos;
-  return proyectos.filter((proyecto) => proyecto.categoria === id);
-}
+// Casos: proyectos que un cliente ya usa. Productos propios: los de la casa.
+export const casos = proyectos.filter((proyecto) => proyecto.caso);
+export const productosPropios = proyectos.filter((proyecto) => proyecto.cliente === "Producto propio");

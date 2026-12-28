@@ -2,11 +2,13 @@ import { Link, NavLink } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import LogoMarca from "./LogoMarca";
+import BotonEnlace from "./BotonEnlace";
+import { WHATSAPP_URL } from "../data/contacto";
 
 const enlaces = [
-  { to: "/", label: "Inicio", end: true },
-  { to: "/servicios", label: "Servicios" },
-  { to: "/portfolio", label: "Portfolio" },
+  { to: "/servicios/sistemas-medida", label: "Sistemas a la medida" },
+  { to: "/servicios/marketing-digital", label: "Marketing digital" },
+  { to: "/casos", label: "Casos" },
   { to: "/nosotros", label: "Nosotros" },
 ];
 
@@ -22,41 +24,40 @@ const Navbar = () => {
   }, []);
 
   const linkClass = ({ isActive }) =>
-    `text-sm transition-colors ${isActive ? "text-fg" : "text-fg-muted hover:text-brand"}`;
+    `enlace-menu py-3 text-base font-medium transition-colors ${
+      isActive ? "active text-brand" : "text-fg hover:text-brand"
+    }`;
 
   return (
     <nav
+      aria-label="Principal"
       className={`fixed top-0 z-50 w-full transition-colors duration-300 ${
         scrolled ? "border-b border-line bg-ink-0/90 backdrop-blur" : "bg-transparent"
       }`}
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="contenedor">
         <div className="flex h-20 items-center justify-between">
-          <Link to="/" aria-label="CodeMaster, ir al inicio">
+          <Link to="/" aria-label="CodeMaster, ir al inicio" className="py-3">
             <LogoMarca variante="vertical" className="h-7" />
           </Link>
 
-          <div className="hidden items-center gap-8 md:flex">
+          <div className="hidden items-center gap-8 lg:flex">
             {enlaces.map((enlace) => (
-              <NavLink key={enlace.to} to={enlace.to} end={enlace.end} className={linkClass}>
+              <NavLink key={enlace.to} to={enlace.to} className={linkClass}>
                 {enlace.label}
               </NavLink>
             ))}
+            <BotonEnlace href={WHATSAPP_URL} className="min-h-12! text-base">
+              WhatsApp
+            </BotonEnlace>
           </div>
-
-          <Link
-            to="/contacto"
-            className="hidden rounded-btn bg-brand px-5 py-2.5 text-sm font-medium text-fg transition-colors hover:bg-brand-hover md:block"
-          >
-            Contáctanos
-          </Link>
 
           <button
             type="button"
             onClick={() => setIsMenuOpen((open) => !open)}
             aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={isMenuOpen}
-            className="text-fg-muted transition-colors hover:text-brand md:hidden"
+            className="grid h-12 w-12 place-items-center rounded-[14px] bg-card-hover text-fg transition-colors hover:text-brand lg:hidden"
           >
             {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
@@ -64,15 +65,14 @@ const Navbar = () => {
       </div>
 
       {isMenuOpen && (
-        <div className="border-t border-line bg-ink-1 md:hidden">
-          <div className="space-y-1 px-4 py-4">
+        <div className="menu-movil mx-5 rounded-card bg-card-hover px-4 py-3 lg:hidden">
+          <div className="grid text-[19px]">
             {enlaces.map((enlace) => (
               <NavLink
                 key={enlace.to}
                 to={enlace.to}
-                end={enlace.end}
                 onClick={() => setIsMenuOpen(false)}
-                className="block px-2 py-3 text-fg-muted transition-colors hover:text-brand"
+                className="block px-2 py-3 font-semibold text-fg transition-colors hover:text-brand"
               >
                 {enlace.label}
               </NavLink>
@@ -80,9 +80,9 @@ const Navbar = () => {
             <Link
               to="/contacto"
               onClick={() => setIsMenuOpen(false)}
-              className="mt-2 block rounded-btn bg-brand px-4 py-3 text-center font-medium text-fg"
+              className="px-2 py-3 font-semibold text-fg transition-colors hover:text-brand"
             >
-              Contáctanos
+              Contacto
             </Link>
           </div>
         </div>

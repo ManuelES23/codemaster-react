@@ -459,20 +459,20 @@ const Terminos = () => {
                 <p>
                   Teléfono:{" "}
                   <a
-                    href='tel:+526681316931'
+                    href='tel:+526682361072'
                     className='text-brand hover:text-brand-hover'
                   >
-                    +52 668 131 6931
+                    +52 668 236 1072
                   </a>
                 </p>
                 <p>Ubicación: Los Mochis, Ahome, Sinaloa, México</p>
                 <p>
                   Sitio web:{" "}
                   <a
-                    href='https://www.codemaster.com.mx'
+                    href='https://codemaster.com.mx'
                     className='text-brand hover:text-brand-hover'
                   >
-                    www.codemaster.com.mx
+                    codemaster.com.mx
                   </a>
                 </p>
               </div>

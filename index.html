@@ -5,58 +5,66 @@
     <link rel="icon" type="image/png" href="/img/cm-icon-little.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <!-- Enciende las animaciones de entrada (src/motion/efectos.css). Si la
+         aplicación no arranca en 4 s, las retira para que todo se vea. -->
+    <script>
+      document.documentElement.classList.add("js");
+      setTimeout(function () {
+        var d = document.documentElement;
+        if (!("listo" in d.dataset)) d.classList.remove("js");
+      }, 4000);
+    </script>
+
     <!-- SEO Meta Tags -->
-    <title>
-      CodeMaster - Desarrollo Web, Apps Móviles y Soluciones Digitales
-    </title>
+    <title>Sistemas a la medida, páginas web y marketing digital | CodeMaster</title>
     <meta
       name="description"
-      content="CodeMaster ofrece desarrollo web profesional, aplicaciones móviles, sistemas a medida, gestión de redes sociales y licencias Microsoft. Transformamos tu negocio digitalmente."
+      content="Sistemas a la medida, páginas web y marketing digital para empresas. CodeMaster, en Los Mochis, Sinaloa."
     />
     <meta
       name="keywords"
-      content="desarrollo web, aplicaciones móviles, apps, sistemas a medida, redes sociales, licencias microsoft, diseño web, e-commerce, páginas web, consultoría IT, hosting, cloud"
+      content="sistemas a la medida, desarrollo de software, páginas web, tiendas en línea, marketing digital, redes sociales, publicidad digital, Los Mochis, Sinaloa"
     />
     <meta name="author" content="CodeMaster" />
     <meta name="robots" content="index, follow" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://www.codemaster.com.mx/" />
+    <meta property="og:url" content="https://codemaster.com.mx/" />
     <meta
       property="og:title"
-      content="CodeMaster - Soluciones Digitales Profesionales"
+      content="Sistemas a la medida, páginas web y marketing digital | CodeMaster"
     />
     <meta
       property="og:description"
-      content="Desarrollo web, apps móviles y sistemas personalizados para empresas. Desde Los Mochis, Sinaloa."
+      content="Sistemas a la medida, páginas web y marketing digital para empresas. CodeMaster, en Los Mochis, Sinaloa."
     />
     <meta
       property="og:image"
-      content="https://www.codemaster.com.mx/img/og-image.png"
+      content="https://codemaster.com.mx/img/og-image.png"
     />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://www.codemaster.com.mx/" />
+    <meta property="twitter:url" content="https://codemaster.com.mx/" />
     <meta
       property="twitter:title"
-      content="CodeMaster - Soluciones Digitales"
+      content="Sistemas a la medida, páginas web y marketing digital | CodeMaster"
     />
     <meta
       property="twitter:description"
-      content="Desarrollo web, apps móviles y sistemas personalizados para impulsar tu negocio."
+      content="Sistemas a la medida, páginas web y marketing digital para empresas. CodeMaster, en Los Mochis, Sinaloa."
     />
     <meta
       property="twitter:image"
-      content="https://www.codemaster.com.mx/img/og-image.png"
+      content="https://codemaster.com.mx/img/og-image.png"
     />
 
     <!-- Additional SEO -->
-    <meta name="theme-color" content="#ff6600" />
-    <link rel="canonical" href="https://www.codemaster.com.mx/" />
+    <meta name="theme-color" content="#ff4f00" />
+    <link rel="canonical" href="https://codemaster.com.mx/" />
 
     <!-- Structured data: negocio local (estático, disponible sin ejecutar JS) -->
     <script type="application/ld+json">
@@ -64,10 +72,10 @@
         "@context": "https://schema.org",
         "@type": "ProfessionalService",
         "name": "CodeMaster",
-        "image": "https://www.codemaster.com.mx/img/codemaster.png",
-        "url": "https://www.codemaster.com.mx/",
+        "image": "https://codemaster.com.mx/img/codemaster.png",
+        "url": "https://codemaster.com.mx/",
         "email": "manuel@codemaster.com.mx",
-        "telephone": "+52-668-131-6931",
+        "telephone": "+52-668-236-1072",
         "priceRange": "$$",
         "address": {
           "@type": "PostalAddress",
@@ -83,10 +91,10 @@
           "closes": "18:00"
         },
         "makesOffer": [
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Desarrollo web" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sistemas a la medida" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Páginas web" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Marketing digital" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Aplicaciones móviles" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sistemas a medida" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Gestión de redes sociales" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Diseño gráfico" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Licencias Microsoft" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Consultoría IT" } },

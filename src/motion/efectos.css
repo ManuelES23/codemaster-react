@@ -1,0 +1,274 @@
+/* Efectos de movimiento de la web. La idea común: dos piezas que llegan de
+   lados opuestos y encajan, como el isotipo.
+
+   - data-efecto="…" declara el efecto y useEfectos.js lo enciende al entrar
+     en pantalla (data-visto). data-inmediato: arranca al abrir la página.
+   - Las animaciones solo definen el punto de partida, y se usan translate,
+     rotate y scale sueltos para no pisar la posición propia del elemento.
+   - Sin JavaScript (sin la clase "js") o con movimiento reducido, todo se ve
+     en su sitio desde el principio. */
+
+:root {
+  --salida: cubic-bezier(0.16, 1, 0.3, 1);
+  --encaje: cubic-bezier(0.77, 0, 0.175, 1);
+  --rebote: linear(0, 0.36 9%, 0.79 20%, 1.02 29%, 1.08 37%, 1.07 45%, 1.01 62%, 0.995 75%, 1);
+}
+
+/* ---------- Piezas que existen con y sin movimiento ---------- */
+
+.palabra {
+  display: inline-block;
+  overflow: clip;
+  padding: 0.12em 0.05em 0.2em;
+  margin: -0.12em -0.05em -0.2em;
+}
+
+.palabra > span {
+  display: inline-block;
+}
+
+.disco > span {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--color-brand);
+  clip-path: polygon(0 0, 66.5% 0, 34.5% 50%, 66.5% 100%, 0 100%);
+}
+
+.disco > span + span {
+  clip-path: polygon(66% 0, 100% 0, 100% 100%, 66% 100%, 34% 50%);
+}
+
+/* Línea superior que se puede dibujar. El borde real queda transparente para
+   que el espacio no cambie. */
+.traza {
+  position: relative;
+  border-top-color: transparent;
+}
+
+.traza::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--grosor, 2px)) 0 auto;
+  height: var(--grosor, 2px);
+  background: var(--linea, currentColor);
+  transform-origin: left;
+}
+
+/* Al pasar el cursor, dos piezas cubren el botón y se juntan al centro. */
+.boton {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color 200ms ease 60ms, scale 160ms var(--salida);
+}
+
+.boton::before,
+.boton::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -1px;
+  background: var(--relleno, #fff);
+  clip-path: polygon(0 0, 58% 0, 44% 50%, 58% 100%, 0 100%);
+  translate: -101% 0;
+  transition: translate 380ms var(--salida);
+}
+
+.boton::after {
+  clip-path: polygon(57% 0, 100% 0, 100% 100%, 57% 100%, 43% 50%);
+  translate: 101% 0;
+}
+
+.boton-marca { --relleno: #fff; --tinta: var(--color-ink-0); }
+.boton-claro { --relleno: var(--color-brand); --tinta: #fff; }
+.boton-oscuro { --relleno: var(--color-brand); --tinta: #fff; }
+.bg-claro .boton-marca { --relleno: var(--color-ink-0); --tinta: #fff; }
+.bg-brand .boton-oscuro { --relleno: #fff; --tinta: var(--color-ink-0); }
+.bg-brand .bg-white .boton-oscuro { --relleno: var(--color-brand); --tinta: #fff; }
+
+.boton:active {
+  scale: 0.97;
+}
+
+.enlace-menu {
+  position: relative;
+}
+
+.enlace-menu::before,
+.enlace-menu::after {
+  content: "";
+  position: absolute;
+  bottom: 6px;
+  width: 50%;
+  height: 2px;
+  background: var(--color-brand);
+  scale: 0 1;
+  transition: scale 260ms var(--salida);
+}
+
+.enlace-menu::before { left: 0; transform-origin: left; }
+.enlace-menu::after { right: 0; transform-origin: right; }
+.enlace-menu.active::before,
+.enlace-menu.active::after { scale: 1; }
+
+@media (hover: hover) and (pointer: fine) {
+  .boton:hover:not(:disabled) { color: var(--tinta); }
+  .boton:hover:not(:disabled)::before,
+  .boton:hover:not(:disabled)::after { translate: 0; }
+  .enlace-menu:hover::before,
+  .enlace-menu:hover::after { scale: 1; }
+}
+
+.corte {
+  position: relative;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* ---------- Entradas ---------- */
+
+  .js [data-efecto] {
+    --ritmo: paused;
+    --espera-propia: 0ms;
+  }
+
+  .js [data-efecto]:is([data-visto], [data-inmediato]) { --ritmo: running; }
+  .js [data-inmediato] { --espera-propia: var(--espera, 0ms); }
+
+  .js :is(
+    .palabra > span,
+    .disco > span,
+    .traza[data-efecto]::before,
+    .traza[data-efecto] > *,
+    [data-efecto="sube"],
+    [data-efecto="carta"],
+    [data-efecto="figura"],
+    [data-efecto="tambaleo"],
+    [data-efecto="cortina"] > *,
+    [data-efecto="isotipo"] > *,
+    [data-efecto="demo"] .demo
+  ) {
+    animation: var(--efecto) var(--dura, 800ms) var(--curva, var(--salida)) backwards;
+    animation-delay: calc(var(--espera-propia, 0ms) + var(--base, 0ms) + var(--i, 0) * var(--paso, 80ms));
+    animation-play-state: var(--ritmo);
+  }
+
+  .palabra > span { --efecto: palabra-sube; --paso: 55ms; --dura: 900ms; }
+  .palabra:nth-child(even) > span { --efecto: palabra-baja; }
+
+  .disco > span { --efecto: mitad-izquierda; --dura: 1000ms; --curva: var(--encaje); }
+  .disco > span + span { --efecto: mitad-derecha; }
+
+  .traza::before { --efecto: dibuja; --dura: 900ms; --curva: var(--encaje); }
+  .traza[data-efecto] > * { --efecto: sube; --base: 180ms; }
+
+  [data-efecto="sube"] { --efecto: sube; }
+  [data-efecto="carta"] { --efecto: carta; --dura: 900ms; --paso: 110ms; }
+  [data-efecto="figura"] { --efecto: figura; --dura: 1100ms; --base: 250ms; --curva: var(--rebote); }
+  [data-efecto="tambaleo"] { --efecto: tambaleo; --dura: 1700ms; --base: 250ms; transform-origin: 50% 100%; }
+
+  [data-efecto="cortina"] { overflow: clip; }
+  [data-efecto="cortina"] > * { --efecto: cortina; --dura: 1200ms; --curva: var(--encaje); }
+
+  [data-efecto="isotipo"] > * { --efecto: pieza-izquierda; --dura: 1300ms; --curva: var(--rebote); }
+  [data-efecto="isotipo"] > * + * { --efecto: pieza-derecha; }
+
+  /* Demostraciones de producto: cada parte con su --efecto y su --base. */
+  [data-efecto="demo"] .demo { --efecto: sube; --dura: 600ms; }
+  [data-efecto="demo"] .demo-salta { --efecto: salta; --dura: 700ms; --curva: var(--rebote); }
+  [data-efecto="demo"] .demo-cae { --efecto: cae; --dura: 800ms; --curva: var(--rebote); }
+  [data-efecto="demo"] .demo-teclea { --efecto: teclea; --dura: 1000ms; --curva: steps(18); }
+
+  @keyframes palabra-sube { from { translate: 0 125%; rotate: 5deg; } }
+  @keyframes palabra-baja { from { translate: 0 -125%; rotate: -5deg; } }
+  @keyframes mitad-izquierda { from { translate: -70% -14%; opacity: 0; } }
+  @keyframes mitad-derecha { from { translate: 70% 14%; opacity: 0; } }
+  @keyframes dibuja { from { scale: 0 1; } }
+  @keyframes sube { from { translate: 0 28px; opacity: 0; } }
+  @keyframes carta {
+    from { translate: calc(var(--lado, 1) * 50px) 90px; rotate: calc(var(--lado, 1) * 5deg); opacity: 0; }
+  }
+  @keyframes figura { from { translate: 0 22%; scale: 0.88; opacity: 0; } }
+  @keyframes tambaleo {
+    0% { translate: 0 18%; rotate: -7deg; opacity: 0; }
+    30% { translate: 0; rotate: 4.5deg; opacity: 1; }
+    50% { rotate: -3deg; }
+    68% { rotate: 1.8deg; }
+    84% { rotate: -0.8deg; }
+    100% { rotate: 0deg; }
+  }
+  @keyframes cortina {
+    from { clip-path: polygon(0 0, 0 0, -34% 50%, 0 100%, 0 100%); scale: 1.18; }
+    to { clip-path: polygon(0 0, 135% 0, 101% 50%, 135% 100%, 0 100%); scale: 1; }
+  }
+  @keyframes pieza-izquierda { from { translate: -75% -45%; rotate: -35deg; opacity: 0; } }
+  @keyframes pieza-derecha { from { translate: 75% 45%; rotate: -35deg; opacity: 0; } }
+  @keyframes salta { from { scale: 0.6; opacity: 0; } }
+  @keyframes cae { from { translate: 0 -90px; opacity: 0; } }
+  @keyframes teclea { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+  /* ---------- Respuesta al cursor ---------- */
+
+  .elevable { transition: translate 350ms var(--salida); }
+  .elevable img { transition: transform 700ms var(--salida); }
+  [data-efecto="isotipo"] > * { transition: transform 500ms var(--rebote); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .elevable:hover { translate: 0 -8px; }
+    .elevable:hover img { transform: scale(1.04); }
+    [data-efecto="isotipo"]:hover > * { transform: translate(-9%, -6%); }
+    [data-efecto="isotipo"]:hover > * + * { transform: translate(9%, 6%); }
+  }
+
+  /* Preguntas frecuentes: la respuesta se despliega en vez de aparecer. */
+  @supports selector(::details-content) {
+    details { interpolate-size: allow-keywords; }
+    details::details-content {
+      height: 0;
+      overflow: clip;
+      opacity: 0;
+      transition: height 320ms var(--salida), opacity 240ms ease, content-visibility 320ms allow-discrete;
+    }
+    details[open]::details-content { height: auto; opacity: 1; }
+  }
+
+  .menu-movil {
+    transition: opacity 200ms var(--salida), translate 260ms var(--salida);
+  }
+  @starting-style {
+    .menu-movil { opacity: 0; translate: 0 -14px; }
+  }
+
+  /* ---------- Ligado al scroll (donde el navegador lo permite) ---------- */
+
+  @supports (animation-timeline: view()) {
+    /* La sección entra con un corte en diagonal que se va enderezando. */
+    .corte { view-timeline: --seccion; }
+    .corte::before {
+      content: "";
+      position: absolute;
+      inset: auto 0 calc(100% - 2px);
+      height: clamp(28px, 7vw, 112px);
+      background: inherit;
+      clip-path: polygon(0 100%, 100% 0, 100% 100%);
+      transform-origin: bottom;
+      pointer-events: none;
+      animation: endereza linear both;
+      animation-timeline: --seccion;
+      animation-range: entry 10% cover 50%;
+    }
+    .corte-inverso::before { clip-path: polygon(0 0, 100% 100%, 0 100%); }
+
+    /* El disco se mueve a otro ritmo que la figura que tiene delante. */
+    .disco {
+      animation: deriva linear both;
+      animation-timeline: view();
+    }
+
+    @keyframes endereza { to { transform: scaleY(0); } }
+    @keyframes deriva {
+      from { transform: translateY(12%) scale(0.92); }
+      to { transform: translateY(-12%) scale(1.08); }
+    }
+  }
+}

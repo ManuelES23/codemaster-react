@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, it, expect } from "vitest";
 import Home from "./Home";
@@ -14,7 +14,8 @@ const renderHome = () =>
 const RUTAS_VALIDAS = [
   "/",
   "/servicios",
-  "/portfolio",
+  "/casos",
+  "/casos/alfredo-alvarez",
   "/nosotros",
   "/contacto",
   "/privacidad",
@@ -24,14 +25,6 @@ const RUTAS_VALIDAS = [
 
 const SLUGS_VALIDOS = new Set(servicios.map((servicio) => servicio.slug));
 
-const DIFERENCIADORES = [
-  "Rapidez y eficiencia",
-  "Enfoque personalizado",
-  "Innovación constante",
-  "Soporte continuo",
-  "Precios competitivos",
-  "Resultados medibles",
-];
 
 describe("Home", () => {
   it("points every internal link at a route the router actually serves, via react-router's Link", () => {
@@ -64,18 +57,30 @@ describe("Home", () => {
     });
   });
 
-  it("restores all six differentiators", () => {
-    renderHome();
-    const seccion = screen.getByRole("heading", { name: /por qu[ée]/i }).closest("section");
-    expect(seccion, "la sección de diferenciadores necesita un encabezado").not.toBeNull();
-    DIFERENCIADORES.forEach((titulo) => {
-      expect(within(seccion).getByText(titulo)).toBeInTheDocument();
-    });
+  it("follows the approved order of sections", () => {
+    const { container } = renderHome();
+    expect([...container.querySelectorAll("h1, h2")].map((h) => h.textContent)).toEqual([
+      "Tu negocio no cabe en un sistema genérico",
+      "¿Te suena?",
+      "Que trabajes en orden y que te encuentren",
+      "Primero tu proceso, después el código",
+      "¿Y si lo hago con IA?",
+      "Trabajo que ya está en uso",
+      "Quién está detrás",
+      "Lo que casi todos preguntan",
+      "Cuéntanos cómo trabajas hoy",
+    ]);
   });
 
-  it("renders the services index", () => {
-    renderHome();
-    expect(screen.getByText("Hosting y cloud")).toBeInTheDocument();
+  it("never publishes a [PLACEHOLDER] left over from the design", () => {
+    const { container } = renderHome();
+    expect(container.textContent).not.toMatch(/\[[^\]]*\]/);
+  });
+
+  it("does not show the Orkela projects product", () => {
+    const { container } = renderHome();
+    expect(container.innerHTML).not.toMatch(/orkela-(dashboard|login|proyectos)\.png/);
+    expect(screen.queryByText(/orkela, gestión de proyectos/i)).not.toBeInTheDocument();
   });
 
   it("never softens brand-ink with an opacity modifier", () => {

@@ -15,6 +15,7 @@ import {
   TrendingUp,
   Check,
   Circle,
+  Megaphone,
 } from "lucide-react";
 
 const ICONOS = {
@@ -34,6 +35,7 @@ const ICONOS = {
   TrendingUp,
   Check,
   Circle,
+  Megaphone,
 };
 
 export default ICONOS;

@@ -41,6 +41,6 @@ describe("ServicioDetalle", () => {
 
   it("shows a not-found message for an unknown slug instead of crashing", () => {
     renderAt("/servicios/no-existe");
-    expect(screen.getByText(/no encontramos/i)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /no encontramos/i })).toBeInTheDocument();
   });
 });

@@ -3,32 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
     <title>Formulario de Contacto</title>
   </head>
   <body>
-    <!-- Este archivo es necesario para que Netlify Forms funcione correctamente en SPAs -->
-    <form
-      name="contacto"
-      method="POST"
-      data-netlify="true"
-      data-netlify-honeypot="bot-field"
-      hidden
-    >
+    <!-- Netlify registra aquí el formulario "contacto". Debe tener los mismos
+         campos que src/components/FormularioContacto.jsx. -->
+    <form name="contacto" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
       <input type="hidden" name="form-name" value="contacto" />
       <input name="bot-field" />
       <input type="text" name="nombre" />
-      <input type="email" name="email" />
       <input type="tel" name="telefono" />
-      <input type="text" name="empresa" />
-      <select name="servicio">
-        <option value="web">Desarrollo Web</option>
-        <option value="app">Aplicación Móvil</option>
-        <option value="sistema">Sistema a Medida</option>
-        <option value="redes">Gestión de Redes Sociales</option>
-        <option value="microsoft">Licencias Microsoft</option>
-        <option value="consultoria">Consultoría IT</option>
-        <option value="otro">Otro</option>
-      </select>
+      <input type="text" name="tema" />
       <textarea name="mensaje"></textarea>
     </form>
   </body>
