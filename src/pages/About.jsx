@@ -1,234 +1,102 @@
-import { Target, Shield, Gem } from "lucide-react";
-import { Link } from "react-router-dom";
 import Seo from "../components/Seo";
-import Reveal from "../motion/Reveal";
-import { Principales } from "../components/ServiciosPiezas";
-import CardLift from "../motion/CardLift";
+import BotonEnlace from "../components/BotonEnlace";
+import Pieza from "../components/Pieza";
+import Encaje from "../motion/Encaje";
+import { WHATSAPP_URL } from "../data/contacto";
+import Titulo from "../motion/Titulo";
 
-const About = () => {
-  return (
-    <div className='bg-ink-0 min-h-screen'>
-      <Seo
-        title="Sobre Nosotros | CodeMaster"
-        description="CodeMaster es una empresa de soluciones digitales en Los Mochis, Sinaloa. Conoce quiénes somos, nuestra misión y el equipo detrás de nuestros sistemas a la medida, páginas web y marketing digital."
-        path="/nosotros"
-      />
-      {/* Hero Section */}
-      <section className='border-b border-line bg-ink-0 pt-28 pb-14 md:pt-36 md:pb-20'>
-        <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
-          <Reveal>
-            <h1 className='font-display text-4xl leading-none font-extrabold tracking-[-0.03em] text-balance text-fg md:text-7xl'>
-              Sobre <span className='text-brand'>CodeMaster</span>
-            </h1>
-          </Reveal>
-          <Reveal as='p' delay={0.2} className='mt-8 max-w-xl text-lg text-fg-muted'>
-            Tu socio estratégico en soluciones digitales
-          </Reveal>
+const CREENCIAS = [
+  ["La IA ayuda, pero no decide", "La usamos todos los días. Entender tu negocio y decidir qué construir sigue siendo trabajo de personas.", "lg:mr-[18%]", "lg:-rotate-1"],
+  ["Un sistema que nadie usa no sirve", "Capacitar y arrancar por etapas es parte del proyecto, no un extra.", "[--lado:1] lg:ml-[18%]", "lg:rotate-[0.8deg]"],
+  ["El costo se habla al principio", "Alcance, tiempo y precio por escrito antes de escribir una línea de código.", "lg:mr-[12%] lg:ml-[6%]", "lg:-rotate-[0.7deg]"],
+];
+
+const About = () => (
+  <div className="bg-ink-0">
+    <Seo
+      title="Nosotros: primero escuchamos | CodeMaster"
+      description="CodeMaster, de Los Mochis, Sinaloa. Sistemas a la medida y marketing digital para negocios. Primero entendemos tu proceso, después programamos."
+      path="/nosotros"
+    />
+
+    <section className="grid pt-20 lg:grid-cols-2">
+      <div className="flex items-center px-[clamp(20px,5vw,72px)] py-[clamp(40px,7vw,112px)] lg:justify-end">
+        <div className="w-full max-w-[560px]">
+          <Titulo as="h1" inmediato className="titulo-pagina">
+            Primero escuchamos, <span className="text-brand">luego programamos</span>
+          </Titulo>
+          <p data-efecto="sube" data-inmediato="" style={{ "--i": 4 }} className="entrada mt-7 text-fg-muted">
+            Somos CodeMaster, de Los Mochis, Sinaloa. Hacemos sistemas a la medida y marketing
+            digital para negocios de aquí y de donde haga falta.
+          </p>
         </div>
-      </section>
+      </div>
+      {/* Espacio para la foto de Manuel o del equipo; mientras, el isotipo. */}
+      <div className="grid min-h-80 place-items-center border-t-12 border-brand bg-card lg:min-h-[clamp(380px,46vw,640px)] lg:border-t-0 lg:border-l-12">
+        <div data-efecto="isotipo" className="relative aspect-[102/120] h-52 text-brand lg:h-80">
+          <Pieza lado="izquierda" className="absolute inset-0 h-full w-full overflow-visible" />
+          <Pieza lado="derecha" className="absolute inset-0 h-full w-full overflow-visible" />
+        </div>
+      </div>
+    </section>
 
-      {/* About Content */}
-      <section className='py-20 bg-ink-0'>
-        <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
-          {/* Who We Are */}
-          <Reveal className='mb-16'>
-            <h2 className='font-display text-3xl md:text-4xl font-bold text-fg mb-6'>
-              ¿Quiénes <span className='text-brand'>somos</span>?
-            </h2>
-            <p className='text-fg-muted text-lg leading-relaxed'>
-              CodeMaster es una empresa de soluciones digitales,
-              especializada en transformar ideas en productos tecnológicos
-              exitosos. Con un equipo de profesionales altamente capacitados,
-              ayudamos a empresas y emprendedores a alcanzar sus objetivos
-              mediante sistemas a la medida, páginas web y marketing digital.
-            </p>
-          </Reveal>
+    <section className="corte bg-claro text-ink-0">
+      <div className="contenedor seccion grid items-start gap-x-18 gap-y-10 lg:grid-cols-2">
+        <Titulo className="titulo-seccion text-balance">Por qué trabajamos así</Titulo>
+        <div className="entrada grid gap-5.5">
+          <p data-efecto="sube">
+            Soy Manuel, arquitecto de software. He visto sistemas bien programados quedarse sin
+            usar. El código funcionaba. Lo que faltó fue preguntarle a la gente cómo trabajaba y
+            acompañarla en el cambio.
+          </p>
+          <p data-efecto="sube">
+            Por eso en CodeMaster no empezamos por la computadora. Empezamos por el proceso: qué
+            pasa desde que llega un cliente hasta que se le entrega, quién hace cada cosa y dónde se
+            atora.
+          </p>
+          <p data-efecto="sube">
+            Después construimos. Y cuando el sistema está listo, seguimos ahí hasta que tu equipo lo
+            use.
+          </p>
+          <p data-efecto="sube" className="font-bold">Manuel, fundador de CodeMaster</p>
+        </div>
+      </div>
+    </section>
 
-          {/* Mission and Vision Grid */}
-          <div className='grid grid-cols-1 md:grid-cols-2 gap-8 mb-16'>
-            <Reveal>
-              <CardLift className='bg-card border border-card-border rounded-card p-8 h-full'>
-              <h2 className='font-display text-2xl font-bold text-fg mb-4'>
-                Nuestra <span className='text-brand'>misión</span>
-              </h2>
-              <p className='text-fg-muted leading-relaxed'>
-                Empoderar a las empresas con tecnología de vanguardia, creando
-                soluciones digitales innovadoras que impulsen su crecimiento y
-                mejoren su competitividad en el mercado. Nos comprometemos a
-                entregar productos de calidad superior que superen las
-                expectativas de nuestros clientes.
-              </p>
-              </CardLift>
-            </Reveal>
-
-            <Reveal
-              delay={0.15}>
-              <CardLift className='bg-card border border-card-border rounded-card p-8 h-full'>
-              <h2 className='font-display text-2xl font-bold text-fg mb-4'>
-                Nuestra <span className='text-brand'>visión</span>
-              </h2>
-              <p className='text-fg-muted leading-relaxed'>
-                Ser la empresa líder en soluciones digitales en la región,
-                reconocida por nuestra excelencia técnica, innovación constante
-                y compromiso con el éxito de nuestros clientes. Aspiramos a ser
-                el socio tecnológico preferido de empresas que buscan
-                transformación digital.
-              </p>
-              </CardLift>
-            </Reveal>
-          </div>
-
-          {/* Values */}
-          <div className='mb-16'>
-            <Reveal
-              as='h2'
-              className='font-display text-3xl md:text-4xl font-bold text-fg mb-12 text-center'
-            >
-              Nuestros <span className='text-brand'>valores</span>
-            </Reveal>
-            <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6'>
-              <Reveal>
-                <CardLift className='bg-card border border-card-border rounded-card p-6 h-full group'>
-                <div className='text-brand text-4xl font-bold mb-4 motion-safe:group-hover:scale-110 transition-transform duration-300'>
-                  01
-                </div>
-                <h3 className='font-display text-xl font-bold text-fg mb-3'>
-                  Excelencia
-                </h3>
-                <p className='text-fg-muted text-sm leading-relaxed'>
-                  Nos comprometemos con la calidad en cada proyecto, utilizando
-                  las mejores prácticas y tecnologías más actuales del mercado.
-                </p>
-                </CardLift>
-              </Reveal>
-
-              <Reveal
-                delay={0.1}>
-                <CardLift className='bg-card border border-card-border rounded-card p-6 h-full group'>
-                <div className='text-brand text-4xl font-bold mb-4 motion-safe:group-hover:scale-110 transition-transform duration-300'>
-                  02
-                </div>
-                <h3 className='font-display text-xl font-bold text-fg mb-3'>
-                  Innovación
-                </h3>
-                <p className='text-fg-muted text-sm leading-relaxed'>
-                  Buscamos constantemente nuevas formas de resolver problemas y
-                  crear soluciones que marquen la diferencia.
-                </p>
-                </CardLift>
-              </Reveal>
-
-              <Reveal
-                delay={0.2}>
-                <CardLift className='bg-card border border-card-border rounded-card p-6 h-full group'>
-                <div className='text-brand text-4xl font-bold mb-4 motion-safe:group-hover:scale-110 transition-transform duration-300'>
-                  03
-                </div>
-                <h3 className='font-display text-xl font-bold text-fg mb-3'>
-                  Compromiso
-                </h3>
-                <p className='text-fg-muted text-sm leading-relaxed'>
-                  El éxito de nuestros clientes es nuestro éxito. Nos
-                  involucramos profundamente en cada proyecto.
-                </p>
-                </CardLift>
-              </Reveal>
-
-              <Reveal
-                delay={0.3}>
-                <CardLift className='bg-card border border-card-border rounded-card p-6 h-full group'>
-                <div className='text-brand text-4xl font-bold mb-4 motion-safe:group-hover:scale-110 transition-transform duration-300'>
-                  04
-                </div>
-                <h3 className='font-display text-xl font-bold text-fg mb-3'>
-                  Transparencia
-                </h3>
-                <p className='text-fg-muted text-sm leading-relaxed'>
-                  Mantenemos comunicación clara y honesta en cada etapa del
-                  proyecto, sin sorpresas ni costos ocultos.
-                </p>
-                </CardLift>
-              </Reveal>
-            </div>
-          </div>
-
-          <div className='mb-16'>
-            <h2 className='font-display text-3xl md:text-4xl font-bold text-fg mb-12 text-center'>
-              ¿Qué <span className='text-brand'>ofrecemos</span>?
-            </h2>
-            <Principales />
-          </div>
-
-          {/* Mensaje de Compromiso y Confianza */}
-          <Reveal className='mt-16'>
-            <div className='bg-card border border-card-border rounded-card p-12 md:p-16 text-center hover:border-brand transition-all duration-300'>
-              <h2 className='font-display text-3xl md:text-4xl font-bold text-fg mb-6'>
-                Tu confianza es nuestro mayor compromiso
-              </h2>
-              <p className='text-xl text-fg-muted mb-8 max-w-4xl mx-auto leading-relaxed'>
-                En CodeMaster, cada proyecto es una oportunidad para crear
-                algo extraordinario. Trabajamos codo a codo contigo,
-                transformando tus ideas en soluciones digitales que no solo
-                cumplen expectativas, sino que las superan.
-              </p>
-              <div className='grid grid-cols-1 md:grid-cols-3 gap-8 mt-12'>
-                <Reveal>
-                  <CardLift className='bg-card border border-card-border rounded-card p-8 text-center h-full group'>
-                  <div className='inline-flex items-center justify-center w-16 h-16 bg-brand rounded-btn mb-4 motion-safe:group-hover:scale-110 transition-transform duration-300'>
-                    <Target className='w-8 h-8 text-fg' />
-                  </div>
-                  <h3 className='font-display text-xl font-semibold text-fg mb-3'>
-                    Enfoque personalizado
-                  </h3>
-                  <p className='text-fg-muted leading-relaxed'>
-                    Cada cliente es único, cada solución es diseñada a medida
-                  </p>
-                  </CardLift>
-                </Reveal>
-                <Reveal
-                  delay={0.15}>
-                  <CardLift className='bg-card border border-card-border rounded-card p-8 text-center h-full group'>
-                  <div className='inline-flex items-center justify-center w-16 h-16 bg-brand rounded-btn mb-4 motion-safe:group-hover:scale-110 transition-transform duration-300'>
-                    <Shield className='w-8 h-8 text-fg' />
-                  </div>
-                  <h3 className='font-display text-xl font-semibold text-fg mb-3'>
-                    Transparencia total
-                  </h3>
-                  <p className='text-fg-muted leading-relaxed'>
-                    Comunicación clara en cada etapa de tu proyecto
-                  </p>
-                  </CardLift>
-                </Reveal>
-                <Reveal
-                  delay={0.3}>
-                  <CardLift className='bg-card border border-card-border rounded-card p-8 text-center h-full group'>
-                  <div className='inline-flex items-center justify-center w-16 h-16 bg-brand rounded-btn mb-4 motion-safe:group-hover:scale-110 transition-transform duration-300'>
-                    <Gem className='w-8 h-8 text-fg' />
-                  </div>
-                  <h3 className='font-display text-xl font-semibold text-fg mb-3'>
-                    Calidad garantizada
-                  </h3>
-                  <p className='text-fg-muted leading-relaxed'>
-                    Excelencia en cada línea de código, cada diseño, cada
-                    detalle
-                  </p>
-                  </CardLift>
-                </Reveal>
+    <section className="corte corte-inverso overflow-x-clip bg-brand text-sobre-marca">
+      <div className="contenedor seccion">
+        <Titulo className="titulo-seccion">Lo que creemos</Titulo>
+        <div className="mt-12 grid gap-6">
+          {CREENCIAS.map(([titulo, texto, lugar, giro]) => (
+            <Encaje key={titulo} className={lugar}>
+              <div className={`rounded-[28px] bg-ink-0 p-[clamp(26px,3vw,38px)] text-fg ${giro}`}>
+                <h3 className="subtitulo">{titulo}</h3>
+                <p className="mt-2.5 text-fg-muted">{texto}</p>
               </div>
-              <Reveal delay={0.2} className='mt-12'>
-                <Link
-                  to='/contacto'
-                  className='inline-block bg-brand hover:bg-brand-hover text-fg font-semibold px-10 py-4 rounded-btn transition-colors duration-300'
-                >
-                  Comienza tu proyecto hoy
-                </Link>
-              </Reveal>
-            </div>
-          </Reveal>
+            </Encaje>
+          ))}
         </div>
-      </section>
-    </div>
-  );
-};
+      </div>
+    </section>
+
+    <section className="corte bg-claro text-ink-0">
+      <div className="contenedor seccion grid items-start gap-x-18 gap-y-8 lg:grid-cols-2">
+        <Titulo className="titulo-seccion text-balance">Ven a contarnos, o vamos nosotros</Titulo>
+        <div>
+          <p data-efecto="sube" style={{ "--i": 3 }} className="entrada">
+            Estamos en Los Mochis, Ahome, Sinaloa. Atendemos de lunes a viernes, de 9:00 a 18:00. Si
+            tu negocio está en otra ciudad, trabajamos por videollamada.
+          </p>
+          <div data-efecto="sube" style={{ "--i": 4 }} className="mt-7 flex flex-wrap gap-3.5">
+            <BotonEnlace href={WHATSAPP_URL}>Platiquemos por WhatsApp</BotonEnlace>
+            <BotonEnlace to="/contacto" tono="oscuro">
+              Ver contacto
+            </BotonEnlace>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+);
 
 export default About;

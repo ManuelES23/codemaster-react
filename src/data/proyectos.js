@@ -1,16 +1,6 @@
-export const categorias = [
-  { id: "todos", nombre: "Todos" },
-  { id: "web", nombre: "Desarrollo web" },
-  { id: "app", nombre: "Apps móviles" },
-  { id: "sistema", nombre: "Sistemas" },
-  { id: "marketing", nombre: "Marketing digital" },
-];
-
 export const proyectos = [
   {
     slug: "orkela",
-    // Sigue en el portfolio, pero no en la portada.
-    enInicio: false,
     titulo: "Orkela, gestión de proyectos",
     estado: "En desarrollo",
     cliente: "Producto propio",
@@ -58,6 +48,22 @@ export const proyectos = [
   },
   {
     slug: "alfredo-alvarez",
+    // Con `caso`, el proyecto sale en la página de inicio.
+    caso: {
+      nombre: "Alfredo Álvarez, contador público",
+      titular: ["Un contador que", "explica lo que hace"],
+      servicios: "Sitio web y redes sociales",
+      detalle: [
+        "Un sitio web que lo presenta como especialista en RESICO y CFDI 4.0.",
+        "Blog, podcast y cursos dentro del mismo sitio, y un camino directo para agendar consulta.",
+        "El manejo de sus redes sociales.",
+      ],
+      movil: "/img/proyectos/alfredo-alvarez-movil.jpg",
+      reto: "Necesitaba una presencia digital que transmitiera autoridad fiscal y convirtiera visitas en consultas.",
+      hicimos:
+        "Su sitio web como especialista en RESICO y CFDI 4.0, y el manejo de sus redes sociales.",
+      cambio: "Su sitio ya está en línea, con un camino directo para agendar consulta.",
+    },
     titulo: "Sitio web de Alfredo Álvarez",
     estado: "En línea",
     cliente: "Alfredo Álvarez — Contador Público",
@@ -92,7 +98,6 @@ export const proyectos = [
   },
 ];
 
-export function getProyectosPorCategoria(id) {
-  if (id === "todos") return proyectos;
-  return proyectos.filter((proyecto) => proyecto.categoria === id);
-}
+// Casos: proyectos que un cliente ya usa. Productos propios: los de la casa.
+export const casos = proyectos.filter((proyecto) => proyecto.caso);
+export const productosPropios = proyectos.filter((proyecto) => proyecto.cliente === "Producto propio");

@@ -74,12 +74,30 @@
     <priority>0.8</priority>
   </url>
   
-  <!-- Portfolio -->
+  <!-- Casos y Aprende -->
   <url>
-    <loc>https://codemaster.com.mx/portfolio</loc>
-    <lastmod>2026-08-26</lastmod>
+    <loc>https://codemaster.com.mx/casos</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://codemaster.com.mx/casos/alfredo-alvarez</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://codemaster.com.mx/aprende</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://codemaster.com.mx/aprende/que-es-la-nube</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   
   <!-- Nosotros / About -->

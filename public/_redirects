@@ -2,6 +2,9 @@
 /sitemap.xml  /sitemap.xml  200
 /robots.txt   /robots.txt   200
 
+# Portfolio ahora es Casos
+/portfolio  /casos  301
+
 # La página de redes sociales ahora es la de marketing digital
 /servicios/redes-sociales  /servicios/marketing-digital  301
 

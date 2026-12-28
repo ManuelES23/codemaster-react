@@ -1,35 +1,39 @@
 @import "tailwindcss";
+@import "./motion/efectos.css";
 
 @theme {
-  --color-ink-0: #000000;
-  --color-ink-1: #0a0a0a;
-  --color-ink-2: #141414;
-  --color-ink-3: #1f1f1f;
+  --color-ink-0: #0a0a0c;
+  --color-ink-1: #101013;
+  --color-ink-2: #17171a;
+  --color-ink-3: #26262b;
 
   --color-line: rgba(255, 255, 255, 0.08);
   --color-line-strong: rgba(255, 255, 255, 0.16);
 
-  --color-fg: #fafaf9;
-  --color-fg-muted: #a1a1a0;
-  --color-fg-subtle: #929290;
+  --color-fg: #ffffff;
+  --color-fg-muted: #d9d9de;
+  --color-fg-subtle: #a0a0a8;
 
-  --color-brand: #ff6600;
-  --color-brand-hover: #ff8533;
+  --color-brand: #ff4f00;
+  --color-brand-hover: #e04500;
   --color-brand-ink: #2a1509;
+  /* Texto sobre naranja: blanco, por decisión del dueño. */
+  --color-sobre-marca: #ffffff;
+  --color-claro: #f2f2f2;
 
-  --color-card: #1c1c1c;
-  --color-card-hover: #2a2a2a;
-  --color-card-border: #2e2e2e;
-  --color-campo: #7a7a78;
-  --color-card-border-hover: #ff6600;
+  --color-card: #17171a;
+  --color-card-hover: #26262b;
+  --color-card-border: #26262b;
+  --color-campo: #77777f;
+  --color-card-border-hover: #ff4f00;
 
-  --font-display: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
 
-  --radius-btn: 0px;
-  --radius-card: 0px;
-  --radius-panel: 0px;
-  --radius-pill: 0px;
+  --radius-btn: 9999px;
+  --radius-card: 24px;
+  --radius-panel: 32px;
+  --radius-pill: 9999px;
 }
 
 :root {
@@ -45,15 +49,83 @@ body {
   min-height: 100vh;
   background-color: var(--color-ink-0);
   color: var(--color-fg);
+  font-size: 18px;
+  line-height: 1.55;
 }
 
 #root {
   min-height: 100vh;
 }
 
-@layer base {
-  .font-display {
-    word-spacing: 0.06em;
+html {
+  scroll-padding-top: 88px;
+}
+
+@layer components {
+  .contenedor {
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 5vw, 48px);
+  }
+
+  .seccion {
+    padding-block: clamp(64px, 8vw, 112px);
+  }
+
+  /* Encabezado de una página interior: deja sitio al menú fijo. */
+  .portadilla {
+    padding-top: calc(80px + clamp(32px, 5vw, 72px));
+    padding-bottom: clamp(64px, 8vw, 104px);
+  }
+
+  .titulo-pagina {
+    font-size: clamp(42px, 5.4vw, 76px);
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  .entrada {
+    font-size: clamp(18px, 1.5vw, 21px);
+  }
+
+  .tarjeta {
+    border-radius: var(--radius-panel);
+    padding: clamp(28px, 3.4vw, 44px);
+  }
+
+  .lista {
+    display: grid;
+    gap: 12px;
+    padding-left: 20px;
+    list-style: disc;
+  }
+
+  .fila {
+    display: grid;
+    gap: 6px 40px;
+    border-top: 2px solid var(--color-ink-0);
+  }
+
+  @media (min-width: 1024px) {
+    .fila {
+      grid-template-columns: 1fr 1.25fr;
+    }
+  }
+
+  .titulo-seccion {
+    font-size: clamp(36px, 4.4vw, 60px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+
+  .subtitulo {
+    font-size: clamp(28px, 2.8vw, 38px);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    font-weight: 700;
   }
 }
 

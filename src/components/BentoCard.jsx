@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import ICONOS from "./iconos";
 import { TONOS } from "./tonos";
-import { StaggerItem } from "../motion/Stagger";
 
 const SPANS = {
   "2x2": "sm:col-span-2 sm:row-span-2",
@@ -14,7 +13,7 @@ const BentoCard = ({ span = "1x1", to, icono = "Circle", titulo, descripcion, to
   const Icono = ICONOS[icono] ?? ICONOS.Circle;
 
   const cuerpo = (
-    <div className={`flex h-full flex-col justify-between gap-8 p-6 ${TONOS[tono] ?? TONOS.oscuro}`}>
+    <div className={`flex h-full flex-col justify-between gap-8 rounded-card p-7 ${TONOS[tono] ?? TONOS.oscuro}`}>
       <div className="flex items-start justify-between gap-2">
         <Icono className="h-8 w-8" aria-hidden="true" />
         {to && <ArrowUpRight className="h-5 w-5 shrink-0" aria-hidden="true" />}
@@ -28,7 +27,7 @@ const BentoCard = ({ span = "1x1", to, icono = "Circle", titulo, descripcion, to
   );
 
   return (
-    <StaggerItem className={SPANS[span] ?? ""} distance={12}>
+    <div data-efecto="carta" className={`elevable ${SPANS[span] ?? ""}`}>
       {to ? (
         <Link to={to} className="block h-full">
           {cuerpo}
@@ -36,7 +35,7 @@ const BentoCard = ({ span = "1x1", to, icono = "Circle", titulo, descripcion, to
       ) : (
         cuerpo
       )}
-    </StaggerItem>
+    </div>
   );
 };
 

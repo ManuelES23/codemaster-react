@@ -469,10 +469,10 @@ const Cookies = () => {
                 <p>
                   Teléfono:{" "}
                   <a
-                    href='tel:+526681316931'
+                    href='tel:+526682361072'
                     className='text-brand hover:text-brand-hover'
                   >
-                    +52 668 131 6931
+                    +52 668 236 1072
                   </a>
                 </p>
                 <p>Ubicación: Los Mochis, Ahome, Sinaloa, México</p>

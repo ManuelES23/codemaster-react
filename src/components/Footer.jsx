@@ -1,107 +1,38 @@
 import { Link } from "react-router-dom";
-import { servicios } from "../data/servicios";
-import LogoMarca from "./LogoMarca";
+import { EMAIL } from "../data/contacto";
 
-const enlacesEmpresa = [
-  { to: "/nosotros", label: "Sobre nosotros" },
-  { to: "/portfolio", label: "Portfolio" },
-  { to: "/servicios", label: "Servicios" },
+const ENLACES = [
+  { to: "/aprende", label: "Aprende" },
+  { to: "/servicios", label: "Otros servicios" },
   { to: "/contacto", label: "Contacto" },
-];
-
-const enlacesLegales = [
-  { to: "/privacidad", label: "Privacidad" },
+  { to: "/privacidad", label: "Aviso de privacidad" },
   { to: "/terminos", label: "Términos" },
   { to: "/cookies", label: "Cookies" },
 ];
 
 const Footer = () => (
-  <footer className="border-t border-line bg-ink-0">
-    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
-        <div className="space-y-4">
-          <LogoMarca variante="vertical" className="h-6" />
-          <p className="max-w-xs text-sm leading-relaxed text-fg-muted">
-            Sistemas a la medida, páginas web y marketing digital para tu empresa.
-          </p>
-        </div>
-
-        <div>
-          <h2 className="mb-4 font-bold text-fg">
-            Servicios
-          </h2>
-          <ul className="space-y-3">
-            {servicios.map((servicio) => (
-              <li key={servicio.slug}>
-                <Link
-                  to={`/servicios/${servicio.slug}`}
-                  className="text-sm text-fg-muted transition-colors hover:text-brand"
-                >
-                  {servicio.titulo}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <h2 className="mb-4 font-bold text-fg">
-            Empresa
-          </h2>
-          <ul className="space-y-3">
-            {enlacesEmpresa.map((enlace) => (
-              <li key={enlace.to}>
-                <Link
-                  to={enlace.to}
-                  className="text-sm text-fg-muted transition-colors hover:text-brand"
-                >
-                  {enlace.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <h2 className="mb-4 font-bold text-fg">
-            Contacto
-          </h2>
-          <ul className="space-y-3 text-sm text-fg-muted">
-            <li>
-              <a
-                href="mailto:manuel@codemaster.com.mx"
-                className="transition-colors hover:text-brand"
-              >
-                manuel@codemaster.com.mx
-              </a>
-            </li>
-            <li>
-              <a href="tel:+526681316931" className="transition-colors hover:text-brand">
-                +52 668 131 6931
-              </a>
-            </li>
-            <li>Los Mochis, Ahome, Sinaloa, México</li>
-            <li>Lun a vie, 9:00 a 18:00</li>
-          </ul>
-        </div>
-      </div>
-
-      <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-line pt-8 md:flex-row md:items-center">
-        <p className="text-sm text-fg-subtle">
-          &copy; {new Date().getFullYear()} CodeMaster. Todos los derechos reservados.
-        </p>
-        <div className="flex gap-6">
-          {enlacesLegales.map((enlace) => (
-            <Link
-              key={enlace.to}
-              to={enlace.to}
-              className="text-sm text-fg-subtle transition-colors hover:text-brand"
-            >
-              {enlace.label}
-            </Link>
-          ))}
-        </div>
-      </div>
+  <footer className="bg-ink-0">
+    <div className="contenedor flex flex-wrap items-center justify-between gap-x-10 gap-y-5 pt-12 pb-24 md:pb-12">
+      <p className="font-[Bebas_Neue] text-[clamp(20px,2vw,24px)] leading-tight tracking-[0.02em] whitespace-nowrap text-fg">
+        @CODEMASTERMEX{" "}
+        <span className="px-2.5 text-brand" aria-hidden="true">
+          |
+        </span>{" "}
+        CODEMASTER.COM.MX
+      </p>
+      <nav aria-label="Pie de página" className="flex flex-wrap gap-x-7 gap-y-1 text-base text-fg-muted">
+        {ENLACES.map((enlace) => (
+          <Link key={enlace.to} to={enlace.to} className="py-2.5 hover:text-fg hover:underline">
+            {enlace.label}
+          </Link>
+        ))}
+        <a href={`mailto:${EMAIL}`} className="py-2.5 hover:text-fg hover:underline">
+          {EMAIL}
+        </a>
+      </nav>
+      <p className="w-full text-[15px] text-fg-subtle">
+        &copy; {new Date().getFullYear()} CodeMaster. Los Mochis, Sinaloa.
+      </p>
     </div>
   </footer>
 );

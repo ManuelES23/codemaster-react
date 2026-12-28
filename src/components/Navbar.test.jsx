@@ -10,7 +10,7 @@ describe("Navbar", () => {
         <Navbar />
       </MemoryRouter>
     );
-    expect(screen.getByRole("navigation")).toBeInTheDocument();
+    expect(screen.getByRole("navigation", { name: "Principal" })).toBeInTheDocument();
   });
 
   it("labels the mobile menu button for screen readers", () => {

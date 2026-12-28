@@ -1,5 +1,5 @@
-import { render, waitFor, fireEvent } from "@testing-library/react";
-import { describe, it, expect } from "vitest";
+import { render, waitFor } from "@testing-library/react";
+import { describe, it } from "vitest";
 import { setReducedMotion } from "./setup";
 import App from "../App";
 
@@ -68,7 +68,7 @@ const paginasLegales = [
   ["About", "/nosotros"],
   ["Home", "/"],
   ["Servicios", "/servicios"],
-  ["Portfolio", "/portfolio"],
+  ["Casos", "/casos"],
   ["ServicioDetalle", "/servicios/desarrollo-web"],
 ];
 
@@ -81,42 +81,5 @@ describe("prefers-reduced-motion: cero elementos desplazados", () => {
     });
   });
 
-  // FIX 2: About's hover cards pass whileHover={{ scale, y }} straight through
-  // Reveal's ...rest spread, unfiltered. MotionConfig's reducedMotion="user"
-  // does NOT zero out a whileHover target the way it does for the reveal
-  // animations above — framer-motion documents this mode as making
-  // transform-affecting transitions instant ("type: false"), not removing
-  // the target. Verified by hand (see fix-wave-report.md): hovering this
-  // card under reduced motion still ends at translateY(-8px) scale(1.05) —
-  // it just *arrives* there in one frame instead of tweening over ~300ms.
-  // What this test can honestly guard is that arrival: no more gradual,
-  // perceptible sliding through intermediate values.
-  it("About's hover cards snap instantly to their hover state under reduced motion, instead of animating through it", async () => {
-    setReducedMotion(true);
-    const { container } = renderRuta("/nosotros");
-    const tarjetasConHover = [...container.querySelectorAll("*")].filter(
-      (el) => el.textContent?.trim() === "Excelencia"
-    );
-    const tarjeta = tarjetasConHover[0]?.closest("div");
-    expect(tarjeta).toBeTruthy();
-
-    // framer-motion's hover gesture listens for "pointerenter", not
-    // "mouseenter" — the latter is never observed by its gesture recognizer.
-    fireEvent.pointerEnter(tarjeta);
-
-    // Sample twice, spaced well apart. An animated (un-fixed) tween is still
-    // visibly interpolating between these two samples; an instant transition
-    // has already reached — and stopped changing at — its final transform.
-    await new Promise((resolve) => setTimeout(resolve, 20));
-    const muestraTemprana = estiloPropio(tarjeta).match(/transform:\s*([^;"]*)/)?.[1] ?? "";
-
-    await new Promise((resolve) => setTimeout(resolve, 200));
-    const muestraTardia = estiloPropio(tarjeta).match(/transform:\s*([^;"]*)/)?.[1] ?? "";
-
-    expect(
-      muestraTemprana,
-      `hover transform was still animating between samples: "${muestraTemprana}" -> "${muestraTardia}"`
-    ).toBe(muestraTardia);
-  });
 
 });

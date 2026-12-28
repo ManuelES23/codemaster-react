@@ -5,6 +5,16 @@
     <link rel="icon" type="image/png" href="/img/cm-icon-little.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <!-- Enciende las animaciones de entrada (src/motion/efectos.css). Si la
+         aplicación no arranca en 4 s, las retira para que todo se vea. -->
+    <script>
+      document.documentElement.classList.add("js");
+      setTimeout(function () {
+        var d = document.documentElement;
+        if (!("listo" in d.dataset)) d.classList.remove("js");
+      }, 4000);
+    </script>
+
     <!-- SEO Meta Tags -->
     <title>Sistemas a la medida, páginas web y marketing digital | CodeMaster</title>
     <meta
@@ -53,7 +63,7 @@
     />
 
     <!-- Additional SEO -->
-    <meta name="theme-color" content="#ff6600" />
+    <meta name="theme-color" content="#ff4f00" />
     <link rel="canonical" href="https://codemaster.com.mx/" />
 
     <!-- Structured data: negocio local (estático, disponible sin ejecutar JS) -->
@@ -65,7 +75,7 @@
         "image": "https://codemaster.com.mx/img/codemaster.png",
         "url": "https://codemaster.com.mx/",
         "email": "manuel@codemaster.com.mx",
-        "telephone": "+52-668-131-6931",
+        "telephone": "+52-668-236-1072",
         "priceRange": "$$",
         "address": {
           "@type": "PostalAddress",

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import Seo from "../components/Seo";
+import Titulo from "../motion/Titulo";
 
 const NoEncontrada = () => (
   <div className="mx-auto max-w-3xl px-4 pt-40 pb-24 text-center sm:px-6 lg:px-8">
@@ -8,9 +9,9 @@ const NoEncontrada = () => (
       description="La página que buscas no existe o cambió de dirección."
       noIndex
     />
-    <h1 className="font-display text-4xl font-semibold tracking-[-0.03em] text-fg">
+    <Titulo as="h1" inmediato className="font-display text-4xl font-bold tracking-[-0.025em] text-fg">
       Página no encontrada
-    </h1>
+    </Titulo>
     <p className="mt-4 text-fg-muted">
       Puede que el enlace esté mal escrito o que la página haya cambiado de lugar.
     </p>

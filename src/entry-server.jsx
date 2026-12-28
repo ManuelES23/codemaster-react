@@ -3,6 +3,7 @@ import { StaticRouter } from "react-router-dom";
 import { AppShell } from "./App";
 import { SeoContext } from "./components/SeoContext";
 import { servicios } from "./data/servicios";
+import { casos } from "./data/proyectos";
 
 export { applySeo, archivoDeRuta } from "./prerender/applySeo";
 
@@ -10,7 +11,10 @@ export const rutas = [
   "/",
   "/servicios",
   ...servicios.map((servicio) => `/servicios/${servicio.slug}`),
-  "/portfolio",
+  "/casos",
+  ...casos.map((proyecto) => `/casos/${proyecto.slug}`),
+  "/aprende",
+  "/aprende/que-es-la-nube",
   "/nosotros",
   "/contacto",
   "/privacidad",

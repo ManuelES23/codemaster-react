@@ -97,3 +97,24 @@ describe("prerenderizado", () => {
     expect(archivoDeRuta("/404")).toBe("404.html");
   });
 });
+
+describe("naranja de marca", () => {
+  it("es el mismo del logo en toda la web", () => {
+    expect(leer("src/index.css")).toMatch(/--color-brand: #ff4f00;/);
+    expect(leer("index.html")).toContain('name="theme-color" content="#ff4f00"');
+    expect(leer("src/index.css") + leer("index.html")).not.toMatch(/#ff6600/i);
+  });
+});
+
+describe("teléfono", () => {
+  it("es el mismo en la web, los datos para Google y el README", () => {
+    const archivos = ["index.html", "README.md", "src/data/contacto.js"].concat(
+      ["src/pages", "src/components"].flatMap((c) =>
+        readdirSync(c).filter((f) => f.endsWith(".jsx")).map((f) => `${c}/${f}`)
+      )
+    );
+    archivos.forEach((f) => expect(leer(f), f).not.toMatch(/131[ -]?6931/));
+    expect(leer("index.html")).toContain('"telephone": "+52-668-236-1072"');
+    expect(leer("src/data/contacto.js")).toContain("https://wa.me/526682361072");
+  });
+});

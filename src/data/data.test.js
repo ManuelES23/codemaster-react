@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { servicios, getServicioBySlug } from "./servicios";
-import { proyectos, categorias, getProyectosPorCategoria } from "./proyectos";
+import { casos, productosPropios, proyectos } from "./proyectos";
 
 describe("servicios", () => {
   it("has a unique slug for every service", () => {
@@ -49,25 +49,18 @@ describe("proyectos", () => {
     });
   });
 
-  it("assigns every project to a declared category", () => {
-    const ids = categorias.map((c) => c.id);
-    proyectos.forEach((proyecto) => {
-      expect(ids).toContain(proyecto.categoria);
-    });
-  });
-
   it("marks every unfinished entry as a template so it is never mistaken for real work", () => {
     proyectos.forEach((proyecto) => {
       expect(typeof proyecto.esPlantilla).toBe("boolean");
     });
   });
 
-  it("filters projects by category", () => {
-    const web = getProyectosPorCategoria("web");
-    web.forEach((proyecto) => expect(proyecto.categoria).toBe("web"));
+  it("only presents as cases the projects a client already uses", () => {
+    expect(casos.length).toBeGreaterThan(0);
+    casos.forEach((p) => expect(p.estado, p.slug).toBe("En línea"));
   });
 
-  it("returns every project for the `todos` category", () => {
-    expect(getProyectosPorCategoria("todos").length).toBe(proyectos.length);
+  it("never presents our own unfinished products as client cases", () => {
+    productosPropios.forEach((p) => expect(casos).not.toContain(p));
   });
 });

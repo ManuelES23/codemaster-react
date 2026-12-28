@@ -2,7 +2,6 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import { MemoryRouter, useLocation } from "react-router-dom";
 import { describe, it, expect } from "vitest";
 import Footer from "./Footer";
-import { servicios } from "../data/servicios";
 
 const renderFooter = () =>
   render(
@@ -31,21 +30,12 @@ describe("Footer", () => {
     );
 
     expect(screen.getByTestId("ubicacion")).toHaveTextContent("/");
-    fireEvent.click(screen.getByRole("link", { name: "Páginas web" }));
-    expect(screen.getByTestId("ubicacion")).toHaveTextContent("/servicios/desarrollo-web");
+    fireEvent.click(screen.getByRole("link", { name: "Otros servicios" }));
+    expect(screen.getByTestId("ubicacion")).toHaveTextContent("/servicios");
   });
 
-  it("lists every service and the current year", () => {
+  it("shows the current year and the privacy notice", () => {
     renderFooter();
-    servicios.forEach((s) => expect(screen.getByRole("link", { name: s.titulo })).toBeInTheDocument());
     expect(screen.getByText(new RegExp(String(new Date().getFullYear())))).toBeInTheDocument();
-  });
-
-  it("links each service to its own detail page, not the index", () => {
-    renderFooter();
-    expect(screen.getByRole("link", { name: "Páginas web" })).toHaveAttribute(
-      "href",
-      "/servicios/desarrollo-web"
-    );
-  });
-});
+    expect(screen.getByRole("link", { name: "Aviso de privacidad" })).toHaveAttribute("href", "/privacidad");
+  });});

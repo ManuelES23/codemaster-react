@@ -4,7 +4,7 @@ import { describe, it, expect } from "vitest";
 import Home from "../pages/Home";
 import Servicios from "../pages/Servicios";
 import ServicioDetalle from "../pages/ServicioDetalle";
-import Portfolio from "../pages/Portfolio";
+import Portfolio from "../pages/Casos";
 import About from "../pages/About";
 import Contacto from "../pages/Contacto";
 import Privacidad from "../pages/Privacidad";
@@ -23,11 +23,7 @@ const paginas = [
   ["ServicioDetalle", ServicioDetalle],
 ];
 
-// Contacto genuinely has no internal <Link> today — its only anchors are
-// mailto:, tel: and an external WhatsApp link. Asserting "at least one
-// internal link" there would fail for a reason unrelated to what this suite
-// guards against, so it's the one page exempted from that particular check.
-const paginasSinEnlacesInternos = new Set(["Contacto"]);
+const paginasSinEnlacesInternos = new Set();
 
 describe("navegación interna", () => {
   paginas.forEach((pagina) => {
