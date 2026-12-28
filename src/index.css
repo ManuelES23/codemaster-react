@@ -11,24 +11,25 @@
 
   --color-fg: #fafaf9;
   --color-fg-muted: #a1a1a0;
-  --color-fg-subtle: #6b6b69;
+  --color-fg-subtle: #929290;
 
   --color-brand: #ff6600;
   --color-brand-hover: #ff8533;
   --color-brand-ink: #2a1509;
 
-  --color-card: #141414;
-  --color-card-hover: #1a1a1a;
-  --color-card-border: #262626;
+  --color-card: #1c1c1c;
+  --color-card-hover: #2a2a2a;
+  --color-card-border: #2e2e2e;
+  --color-campo: #7a7a78;
   --color-card-border-hover: #ff6600;
 
-  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
 
-  --radius-btn: 8px;
-  --radius-card: 14px;
-  --radius-panel: 20px;
-  --radius-pill: 9999px;
+  --radius-btn: 0px;
+  --radius-card: 0px;
+  --radius-panel: 0px;
+  --radius-pill: 0px;
 }
 
 :root {
@@ -50,6 +51,12 @@ body {
   min-height: 100vh;
 }
 
+@layer base {
+  .font-display {
+    word-spacing: 0.06em;
+  }
+}
+
 ::-webkit-scrollbar {
   width: 10px;
 }
@@ -60,7 +67,6 @@ body {
 
 ::-webkit-scrollbar-thumb {
   background: var(--color-brand);
-  border-radius: 5px;
 }
 
 ::-webkit-scrollbar-thumb:hover {

@@ -8,7 +8,7 @@ import { proyectos } from "../data/proyectos";
 const INTERVALO_AUTOPLAY = 6000;
 
 const TrabajoSeleccionado = ({ limite = 3 }) => {
-  const seleccion = proyectos.slice(0, limite);
+  const seleccion = proyectos.filter((p) => p.enInicio !== false).slice(0, limite);
   const pistaRef = useRef(null);
   const [activo, setActivo] = useState(0);
   const [interactuando, setInteractuando] = useState(false);
@@ -107,17 +107,14 @@ const TrabajoSeleccionado = ({ limite = 3 }) => {
   return (
     <section className="bg-ink-0 py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <p className="mb-6 text-xs font-semibold tracking-[0.14em] text-brand uppercase">
-          Trabajo
-        </p>
         <Reveal>
-          <h2 className="font-display text-4xl font-bold tracking-[-0.02em] text-fg md:text-6xl">
+          <h2 className="font-display text-4xl leading-none font-extrabold tracking-[-0.03em] text-fg md:text-6xl">
             Proyectos recientes
           </h2>
         </Reveal>
 
         <div
-          className="relative mt-20"
+          className="relative mt-12"
           onMouseEnter={() => setInteractuando(true)}
           onMouseLeave={() => setInteractuando(false)}
           onFocus={() => setInteractuando(true)}
@@ -128,7 +125,7 @@ const TrabajoSeleccionado = ({ limite = 3 }) => {
               type="button"
               onClick={() => irA(activo - 1)}
               aria-label="Proyecto anterior"
-              className="absolute top-1/2 left-0 z-10 -translate-y-1/2 rounded-full border border-line-strong bg-ink-0/80 p-2.5 text-fg shadow-lg backdrop-blur transition-colors hover:border-brand hover:text-brand md:-left-5"
+              className="absolute top-1/2 left-0 z-10 -translate-y-1/2 bg-white p-3 text-ink-0 transition-colors hover:bg-brand hover:text-fg md:-left-5"
             >
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -152,20 +149,20 @@ const TrabajoSeleccionado = ({ limite = 3 }) => {
                     src={proyecto.imagen}
                     alt={proyecto.titulo}
                     loading="lazy"
-                    className="aspect-[4/3] w-full object-contain"
+                    className="aspect-[16/10] w-full bg-white object-cover object-top"
                   />
                 </div>
 
                 <div>
                   {proyecto.esPlantilla && (
                     <span className="mb-4 inline-block rounded-btn border border-line-strong px-2 py-1 text-[11px] font-semibold tracking-[0.12em] text-fg-subtle uppercase">
-                      Plantilla — pendiente de sustituir
+                      Plantilla: pendiente de sustituir
                     </span>
                   )}
-                  <p className="text-xs font-semibold tracking-[0.12em] text-fg-subtle uppercase">
+                  <p className="font-semibold text-fg-muted">
                     {proyecto.cliente}
                   </p>
-                  <h3 className="mt-3 font-display text-3xl font-medium tracking-[-0.02em] text-fg">
+                  <h3 className="mt-3 font-display text-3xl leading-[1.05] font-bold tracking-[-0.02em] text-fg">
                     {proyecto.titulo}
                   </h3>
                   <p className="mt-4 max-w-md leading-relaxed text-fg-muted">{proyecto.resumen}</p>
@@ -189,7 +186,7 @@ const TrabajoSeleccionado = ({ limite = 3 }) => {
               type="button"
               onClick={() => irA(activo + 1)}
               aria-label="Siguiente proyecto"
-              className="absolute top-1/2 right-0 z-10 -translate-y-1/2 rounded-full border border-line-strong bg-ink-0/80 p-2.5 text-fg shadow-lg backdrop-blur transition-colors hover:border-brand hover:text-brand md:-right-5"
+              className="absolute top-1/2 right-0 z-10 -translate-y-1/2 bg-white p-3 text-ink-0 transition-colors hover:bg-brand hover:text-fg md:-right-5"
             >
               <ChevronRight className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -198,7 +195,7 @@ const TrabajoSeleccionado = ({ limite = 3 }) => {
 
         {seleccion.length > 1 && (
           <div className="mt-8 flex items-center justify-center gap-4">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center">
               {seleccion.map((proyecto, indice) => (
                 <button
                   key={proyecto.slug}
@@ -206,10 +203,12 @@ const TrabajoSeleccionado = ({ limite = 3 }) => {
                   onClick={() => irA(indice)}
                   aria-label={`Ir al proyecto ${indice + 1}`}
                   aria-current={activo === indice}
-                  className={`h-2 rounded-full transition-all ${
-                    activo === indice ? "w-6 bg-brand" : "w-2 bg-line-strong"
-                  }`}
-                />
+                  className="grid h-11 w-11 place-items-center"
+                >
+                  <span
+                    className={`h-2.5 transition-[width] ${activo === indice ? "w-8 bg-brand" : "w-2.5 bg-campo"}`}
+                  />
+                </button>
               ))}
             </div>
 
@@ -218,7 +217,7 @@ const TrabajoSeleccionado = ({ limite = 3 }) => {
                 type="button"
                 onClick={() => setPausadoManual((previo) => !previo)}
                 aria-label={pausadoManual ? "Reanudar avance automático" : "Pausar avance automático"}
-                className="rounded-full border border-line-strong p-1.5 text-fg-subtle transition-colors hover:border-brand hover:text-brand"
+                className="grid h-11 w-11 place-items-center text-fg transition-colors hover:border-brand hover:text-brand"
               >
                 {pausadoManual ? (
                   <Play className="h-3.5 w-3.5" aria-hidden="true" />
@@ -233,9 +232,9 @@ const TrabajoSeleccionado = ({ limite = 3 }) => {
         <Reveal className="mt-14 text-center">
           <Link
             to="/portfolio"
-            className="text-sm font-semibold text-brand transition-colors hover:text-brand-hover"
+            className="inline-flex min-h-13 items-center border border-line-strong px-7 font-bold text-fg transition-colors hover:border-fg"
           >
-            Ver todo el portfolio →
+            Ver todos los proyectos
           </Link>
         </Reveal>
       </div>

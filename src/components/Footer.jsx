@@ -22,16 +22,16 @@ const Footer = () => (
         <div className="space-y-4">
           <LogoMarca variante="vertical" className="h-6" />
           <p className="max-w-xs text-sm leading-relaxed text-fg-muted">
-            Soluciones digitales integrales para impulsar tu negocio al siguiente nivel.
+            Sistemas a la medida, páginas web y marketing digital para tu empresa.
           </p>
         </div>
 
         <div>
-          <h2 className="mb-4 text-xs font-semibold tracking-[0.14em] text-fg-subtle uppercase">
+          <h2 className="mb-4 font-bold text-fg">
             Servicios
           </h2>
           <ul className="space-y-3">
-            {servicios.slice(0, 4).map((servicio) => (
+            {servicios.map((servicio) => (
               <li key={servicio.slug}>
                 <Link
                   to={`/servicios/${servicio.slug}`}
@@ -45,7 +45,7 @@ const Footer = () => (
         </div>
 
         <div>
-          <h2 className="mb-4 text-xs font-semibold tracking-[0.14em] text-fg-subtle uppercase">
+          <h2 className="mb-4 font-bold text-fg">
             Empresa
           </h2>
           <ul className="space-y-3">
@@ -63,7 +63,7 @@ const Footer = () => (
         </div>
 
         <div>
-          <h2 className="mb-4 text-xs font-semibold tracking-[0.14em] text-fg-subtle uppercase">
+          <h2 className="mb-4 font-bold text-fg">
             Contacto
           </h2>
           <ul className="space-y-3 text-sm text-fg-muted">
@@ -88,7 +88,7 @@ const Footer = () => (
 
       <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-line pt-8 md:flex-row md:items-center">
         <p className="text-sm text-fg-subtle">
-          &copy; 2025 CodeMaster. Todos los derechos reservados.
+          &copy; {new Date().getFullYear()} CodeMaster. Todos los derechos reservados.
         </p>
         <div className="flex gap-6">
           {enlacesLegales.map((enlace) => (

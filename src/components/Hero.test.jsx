@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, it, expect } from "vitest";
+import { setReducedMotion } from "../test/setup";
 import Hero from "./Hero";
 
 const renderHero = () =>
@@ -8,6 +9,11 @@ const renderHero = () =>
     <MemoryRouter>
       <Hero />
     </MemoryRouter>
+  );
+
+const comprobarPrincipales = () =>
+  ["Sistemas a la medida", "Páginas web", "Marketing digital"].forEach((titulo) =>
+    expect(screen.getByText(titulo)).toBeInTheDocument()
   );
 
 describe("Hero", () => {
@@ -19,14 +25,7 @@ describe("Hero", () => {
   it("offers both primary calls to action", () => {
     renderHero();
     expect(screen.getByRole("link", { name: /nuestros servicios/i })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /cont[áa]ctanos/i })).toBeInTheDocument();
-  });
-
-  it("shows the three restored trust badges", () => {
-    renderHero();
-    expect(screen.getByText("Entrega rápida")).toBeInTheDocument();
-    expect(screen.getByText("Calidad premium")).toBeInTheDocument();
-    expect(screen.getByText("Soporte continuo")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /cuéntanos tu proyecto/i })).toBeInTheDocument();
   });
 
   it("does not claim round-the-clock support", () => {
@@ -34,11 +33,18 @@ describe("Hero", () => {
     expect(screen.queryByText(/24\/7/)).not.toBeInTheDocument();
   });
 
-  it("shows the brand isotipo", () => {
-    renderHero();
-    expect(screen.getByAltText("CodeMaster")).toHaveAttribute(
-      "src",
-      "/img/codemaster_logo_isotipo.png"
-    );
+  it("shows the logo as two separate pieces with the three main services behind them", () => {
+    const { container } = renderHero();
+    expect(container.querySelectorAll("[data-pieza]")).toHaveLength(2);
+    comprobarPrincipales();
+    expect(container.querySelector("img")).toBeNull();
+  });
+
+  it("drops the scroll journey under reduced motion but keeps all the content", () => {
+    setReducedMotion(true);
+    const { container } = renderHero();
+    expect(container.querySelector(".sticky")).toBeNull();
+    expect(container.querySelectorAll("[data-pieza]")).toHaveLength(2);
+    comprobarPrincipales();
   });
 });

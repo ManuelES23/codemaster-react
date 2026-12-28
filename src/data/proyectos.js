@@ -9,7 +9,10 @@ export const categorias = [
 export const proyectos = [
   {
     slug: "orkela",
-    titulo: "Orkela — Gestión de Proyectos",
+    // Sigue en el portfolio, pero no en la portada.
+    enInicio: false,
+    titulo: "Orkela, gestión de proyectos",
+    estado: "En desarrollo",
     cliente: "Producto propio",
     categoria: "sistema",
     resumen:
@@ -21,18 +24,19 @@ export const proyectos = [
     resultado:
       "Producto propio en desarrollo activo, sin landing pública todavía — estas capturas son un adelanto de cómo se ve por dentro.",
     tecnologias: ["React", "Laravel", "Tailwind CSS", "WebSockets"],
-    imagen: "/img/proyectos/orkela-login.png",
+    imagen: "/img/proyectos/orkela-dashboard.png",
     galeria: [
-      "/img/proyectos/orkela-login.png",
       "/img/proyectos/orkela-dashboard.png",
       "/img/proyectos/orkela-proyectos.png",
+      "/img/proyectos/orkela-login.png",
     ],
     url: "",
     esPlantilla: false,
   },
   {
     slug: "orkela-crops",
-    titulo: "Orkela Crops — Gestión Agrícola",
+    titulo: "Orkela Crops, gestión agrícola",
+    estado: "En desarrollo",
     cliente: "Producto propio",
     categoria: "sistema",
     resumen:
@@ -54,7 +58,8 @@ export const proyectos = [
   },
   {
     slug: "alfredo-alvarez",
-    titulo: "Sitio web — Alfredo Álvarez, Contador Público",
+    titulo: "Sitio web de Alfredo Álvarez",
+    estado: "En línea",
     cliente: "Alfredo Álvarez — Contador Público",
     categoria: "web",
     resumen: "Sitio profesional para un contador público especializado en RESICO y CFDI 4.0.",
@@ -70,7 +75,8 @@ export const proyectos = [
   },
   {
     slug: "contactos-graficos",
-    titulo: "Sitio web — Contactos Gráficos",
+    titulo: "Sitio web de Contactos Gráficos",
+    estado: "Por publicar",
     cliente: "Contactos Gráficos — Publicidad y Diseño Gráfico",
     categoria: "web",
     resumen: "Sitio para una agencia de publicidad y diseño gráfico con más de 10 años de trayectoria.",

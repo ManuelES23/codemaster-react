@@ -7,7 +7,7 @@ import {
 import { AnimatePresence, MotionConfig } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import ScrollToTop from "./components/ScrollToTop";
+import BotonWhatsapp from "./components/BotonWhatsapp";
 import PageTransition from "./components/PageTransition";
 import Home from "./pages/Home";
 import Servicios from "./pages/Servicios";
@@ -20,15 +20,24 @@ import Terminos from "./pages/Terminos";
 import Cookies from "./pages/Cookies";
 import NoEncontrada from "./pages/NoEncontrada";
 
+// Se vuelve arriba cuando la página anterior ya salió y la pantalla está
+// cubierta, para que nadie vea el salto.
+const volverArriba = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+
 function AppContent() {
   const location = useLocation();
 
   return (
     <>
-      <ScrollToTop />
+      <a
+        href="#contenido"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:bg-white focus:px-5 focus:py-3 focus:font-bold focus:text-ink-0"
+      >
+        Saltar al contenido
+      </a>
       <Navbar />
-      <main>
-        <AnimatePresence mode="wait">
+      <main id="contenido" tabIndex={-1} className="outline-none">
+        <AnimatePresence mode="wait" initial={false} onExitComplete={volverArriba}>
           <PageTransition key={location.pathname}>
             <Routes location={location}>
               <Route path="/" element={<Home />} />
@@ -46,6 +55,7 @@ function AppContent() {
         </AnimatePresence>
       </main>
       <Footer />
+      <BotonWhatsapp />
     </>
   );
 }

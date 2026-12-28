@@ -1,6 +1,4 @@
 import { useState } from "react";
-import Tilt3D from "../motion/Tilt3D";
-import Parallax from "../motion/Parallax";
 
 // Renders a project's image: just the cover when there's nothing else to
 // show, or a cover-plus-thumbnail-strip gallery when the project has more
@@ -13,19 +11,13 @@ const ProyectoGaleria = ({ proyecto }) => {
   const [activa, setActiva] = useState(0);
 
   return (
-    <div>
-      <Tilt3D max={5}>
-        <Parallax offset={40}>
-          <div className="overflow-hidden rounded-panel border border-card-border bg-card">
-            <img
-              src={imagenes[activa]}
-              alt={proyecto.titulo}
-              loading="lazy"
-              className="aspect-[4/3] w-full object-contain"
-            />
-          </div>
-        </Parallax>
-      </Tilt3D>
+    <div className="w-full">
+      <img
+        src={imagenes[activa]}
+        alt={proyecto.titulo}
+        loading="lazy"
+        className="aspect-[16/10] w-full bg-white object-cover object-top"
+      />
 
       {imagenes.length > 1 && (
         <div className="mt-3 flex gap-3">
@@ -36,7 +28,7 @@ const ProyectoGaleria = ({ proyecto }) => {
               onClick={() => setActiva(indice)}
               aria-label={`Ver imagen ${indice + 1} de ${proyecto.titulo}`}
               aria-current={activa === indice}
-              className={`overflow-hidden rounded-btn border bg-card transition-colors ${
+              className={`overflow-hidden border-2 bg-card transition-colors ${
                 activa === indice ? "border-brand" : "border-card-border hover:border-brand"
               }`}
             >
@@ -45,7 +37,7 @@ const ProyectoGaleria = ({ proyecto }) => {
                 alt=""
                 aria-hidden="true"
                 loading="lazy"
-                className="aspect-[4/3] w-20 object-contain"
+                className="aspect-[16/10] w-24 object-cover object-top"
               />
             </button>
           ))}

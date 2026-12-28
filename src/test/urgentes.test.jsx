@@ -2,36 +2,24 @@ import { readFileSync, readdirSync } from "node:fs";
 import { render as renderDom, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import App from "../App";
-import About from "../pages/About";
-import { MemoryRouter } from "react-router-dom";
 import { render, rutas } from "../entry-server";
 import { applySeo, archivoDeRuta } from "../prerender/applySeo";
 
 const leer = (ruta) => readFileSync(ruta, "utf8");
 
-describe("contraste sobre naranja", () => {
-  it("ninguna clase combina fondo naranja con texto blanco", () => {
+describe("texto sobre naranja", () => {
+  it("es blanco en toda la web, por decisión del dueño", () => {
     const fallos = ["src/components", "src/pages"].flatMap((carpeta) =>
       readdirSync(carpeta)
-        .filter((f) => f.endsWith(".jsx") && !f.includes(".test."))
+        .filter((f) => /\.jsx?$/.test(f) && !f.includes(".test."))
         .flatMap((f) =>
           leer(`${carpeta}/${f}`)
             .split("\n")
-            .filter((l) => /(?<![\w:-])bg-brand(?![\w/-])/.test(l) && /(?<![\w:-])text-fg(?![\w-])/.test(l))
+            .filter((l) => /(?<![\w:-])bg-brand(?![\w/-])/.test(l) && /(?<![\w:-])text-ink-0(?![\w-])/.test(l))
             .map((l) => `${f}: ${l.trim()}`)
         )
     );
     expect(fallos).toEqual([]);
-  });
-
-  it("los iconos dentro de cajas naranjas no son blancos", () => {
-    const { container } = renderDom(
-      <MemoryRouter>
-        <About />
-      </MemoryRouter>
-    );
-    expect(container.querySelectorAll(".bg-brand svg").length).toBeGreaterThan(0);
-    expect(container.querySelectorAll(".bg-brand svg.text-fg")).toHaveLength(0);
   });
 });
 

@@ -1,23 +1,19 @@
-import { Link } from "react-router-dom";
 import Seo from "../components/Seo";
 import Reveal from "../motion/Reveal";
-import Velaris from "../motion/Velaris";
-import ServiciosBento from "../components/ServiciosBento";
+import Llamada from "../components/Llamada";
+import { Otros, Principales } from "../components/ServiciosPiezas";
 
 const Servicios = () => (
   <div className="bg-ink-0">
     <Seo
-      title="Servicios de Desarrollo Web y Tecnología | CodeMaster"
-      description="Desarrollo web, apps móviles, sistemas a medida, redes sociales, diseño gráfico, licencias Microsoft, consultoría IT y hosting cloud. Soluciones digitales para tu empresa en Los Mochis, Sinaloa."
+      title="Sistemas a la medida, webs y marketing digital | CodeMaster"
+      description="Sistemas a la medida, páginas web y marketing digital. También apps, diseño gráfico, consultoría IT, hosting y licencias Microsoft. Los Mochis, Sinaloa."
       path="/servicios"
     />
     <section className="border-b border-line bg-ink-0 pt-28 pb-14 md:pt-36 md:pb-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <p className="mb-6 text-xs font-semibold tracking-[0.14em] text-brand uppercase">
-          Servicios
-        </p>
         <Reveal>
-          <h1 className="font-display text-4xl font-bold tracking-[-0.02em] text-fg md:text-6xl">
+          <h1 className="font-display text-4xl leading-none font-extrabold tracking-[-0.03em] text-balance text-fg md:text-7xl">
             Todo lo que<br />podemos construir
           </h1>
         </Reveal>
@@ -30,31 +26,15 @@ const Servicios = () => (
 
     <section className="py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <ServiciosBento />
+        <Principales />
+        <h2 className="mt-24 mb-10 font-display text-3xl font-extrabold tracking-[-0.03em] text-fg md:text-5xl">
+          También hacemos
+        </h2>
+        <Otros />
       </div>
     </section>
 
-    <section className="py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Velaris height="auto" className="rounded-panel">
-          <div className="flex flex-col items-center gap-4 px-6 py-20 text-center md:px-16">
-            <Reveal>
-              <h2 className="font-display text-4xl font-bold tracking-[-0.02em] text-fg md:text-5xl">
-                ¿Listo para empezar?
-              </h2>
-            </Reveal>
-            <Reveal delay={0.2} className="mt-2 flex justify-center">
-              <Link
-                to="/contacto"
-                className="inline-block rounded-btn bg-brand px-8 py-3.5 font-medium text-ink-0 transition-colors hover:bg-brand-hover"
-              >
-                Solicitar cotización
-              </Link>
-            </Reveal>
-          </div>
-        </Velaris>
-      </div>
-    </section>
+    <Llamada titulo="¿Listo para empezar?" accion="Solicitar cotización" />
   </div>
 );
 

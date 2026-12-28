@@ -22,7 +22,9 @@ const Navbar = () => {
   }, []);
 
   const linkClass = ({ isActive }) =>
-    `text-sm transition-colors ${isActive ? "text-fg" : "text-fg-muted hover:text-brand"}`;
+    `py-3 font-semibold underline-offset-8 transition-colors ${
+      isActive ? "text-fg underline decoration-brand decoration-[3px]" : "text-fg hover:text-brand"
+    }`;
 
   return (
     <nav
@@ -32,7 +34,7 @@ const Navbar = () => {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-20 items-center justify-between">
-          <Link to="/" aria-label="CodeMaster, ir al inicio">
+          <Link to="/" aria-label="CodeMaster, ir al inicio" className="py-3">
             <LogoMarca variante="vertical" className="h-7" />
           </Link>
 
@@ -46,7 +48,7 @@ const Navbar = () => {
 
           <Link
             to="/contacto"
-            className="hidden rounded-btn bg-brand px-5 py-2.5 text-sm font-medium text-ink-0 transition-colors hover:bg-brand-hover md:block"
+            className="hidden bg-brand px-6 py-3 font-bold text-fg transition-colors hover:bg-brand-hover md:block"
           >
             Contáctanos
           </Link>
@@ -56,7 +58,7 @@ const Navbar = () => {
             onClick={() => setIsMenuOpen((open) => !open)}
             aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={isMenuOpen}
-            className="text-fg-muted transition-colors hover:text-brand md:hidden"
+            className="-mr-2.5 grid h-11 w-11 place-items-center text-fg transition-colors hover:text-brand md:hidden"
           >
             {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
@@ -72,7 +74,7 @@ const Navbar = () => {
                 to={enlace.to}
                 end={enlace.end}
                 onClick={() => setIsMenuOpen(false)}
-                className="block px-2 py-3 text-fg-muted transition-colors hover:text-brand"
+                className="block px-2 py-3 font-semibold text-fg transition-colors hover:text-brand"
               >
                 {enlace.label}
               </NavLink>
@@ -80,7 +82,7 @@ const Navbar = () => {
             <Link
               to="/contacto"
               onClick={() => setIsMenuOpen(false)}
-              className="mt-2 block rounded-btn bg-brand px-4 py-3 text-center font-medium text-ink-0"
+              className="mt-2 block rounded-btn bg-brand px-4 py-3 text-center font-bold text-fg"
             >
               Contáctanos
             </Link>

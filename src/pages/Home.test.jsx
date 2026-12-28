@@ -73,6 +73,12 @@ describe("Home", () => {
     });
   });
 
+  it("does not show the Orkela projects product", () => {
+    const { container } = renderHome();
+    expect(container.innerHTML).not.toMatch(/orkela-(dashboard|login|proyectos)\.png/);
+    expect(screen.queryByText(/orkela, gestión de proyectos/i)).not.toBeInTheDocument();
+  });
+
   it("renders the services index", () => {
     renderHome();
     expect(screen.getByText("Hosting y cloud")).toBeInTheDocument();

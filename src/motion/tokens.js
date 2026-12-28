@@ -2,6 +2,7 @@ import { useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 
 export const EASE_OUT = [0.16, 1, 0.3, 1];
+export const EASE_PIEZAS = [0.77, 0, 0.175, 1];
 
 export const DURATION = {
   fast: 0.22,

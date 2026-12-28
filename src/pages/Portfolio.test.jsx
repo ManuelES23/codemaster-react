@@ -27,17 +27,24 @@ describe("Portfolio", () => {
     });
   });
 
-  it("offers a filter button per category", () => {
+  it("offers a filter only for categories that have projects", async () => {
     renderPortfolio();
-    categorias.forEach((categoria) => {
-      expect(screen.getByRole("button", { name: categoria.nombre })).toBeInTheDocument();
+    categorias.forEach(({ id, nombre }) => {
+      const boton = screen.queryByRole("button", { name: nombre });
+      const hay = id === "todos" || proyectos.some((p) => p.categoria === id);
+      expect(Boolean(boton), nombre).toBe(hay);
     });
+    await userEvent.click(screen.getByRole("button", { name: "Desarrollo web" }));
+    expect(screen.getAllByRole("article")).toHaveLength(
+      proyectos.filter((p) => p.categoria === "web").length
+    );
   });
 
-  it("shows an honest empty state for a category with no projects", async () => {
+  it("says plainly what state each project is in", () => {
     renderPortfolio();
-    await userEvent.click(screen.getByRole("button", { name: "Marketing digital" }));
-    expect(screen.getByText(/todavía no tenemos/i)).toBeInTheDocument();
+    expect(screen.getAllByText("En desarrollo")).toHaveLength(2);
+    expect(screen.getByText("En línea")).toBeInTheDocument();
+    expect(screen.getByText("Por publicar")).toBeInTheDocument();
   });
 
   // Placeholder projects shouldn't ship at all — an empty category is
@@ -48,7 +55,7 @@ describe("Portfolio", () => {
   it("never ships a template placeholder in production data", () => {
     renderPortfolio();
     expect(proyectos.some((p) => p.esPlantilla)).toBe(false);
-    expect(screen.queryByText(/Plantilla — pendiente de sustituir/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/pendiente de sustituir/i)).not.toBeInTheDocument();
   });
 
   it("badges template entries and leaves real ones unmarked", async () => {

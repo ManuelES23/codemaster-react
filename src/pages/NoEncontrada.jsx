@@ -16,7 +16,7 @@ const NoEncontrada = () => (
     </p>
     <Link
       to="/"
-      className="mt-8 inline-block rounded-btn bg-brand px-7 py-3.5 font-medium text-ink-0 transition-colors hover:bg-brand-hover"
+      className="mt-8 inline-block rounded-btn bg-brand px-7 py-3.5 font-bold text-fg transition-colors hover:bg-brand-hover"
     >
       Volver al inicio
     </Link>

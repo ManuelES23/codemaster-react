@@ -1,93 +1,91 @@
+// Los tres primeros (`principal`) son el foco de CodeMaster: abren la portada
+// y encabezan la página de servicios. El resto se muestra en bloques menores.
 export const servicios = [
   {
-    slug: "desarrollo-web",
+    slug: "sistemas-medida",
     numero: "01",
-    titulo: "Desarrollo web",
-    resumen: "Sitios y tiendas online que sostienen tu presencia digital.",
+    principal: true,
+    titulo: "Sistemas a la medida",
+    resumen: "Software hecho para tu forma de trabajar, que ordena y automatiza tu operación.",
     descripcion:
-      "Creamos sitios web modernos, responsivos y optimizados para SEO. Desde landing pages hasta e-commerce completos.",
+      "Construimos el sistema que tu empresa necesita, a partir de cómo trabajas hoy: inventario, facturación, clientes y reportes en un solo lugar.",
+    features: ["ERP y CRM", "Gestión de inventario", "Facturación", "Reportes"],
+    icono: "Laptop",
+  },
+  {
+    slug: "desarrollo-web",
+    numero: "02",
+    principal: true,
+    titulo: "Páginas web",
+    resumen: "Sitios y tiendas en línea rápidos, claros y listos para aparecer en Google.",
+    descripcion:
+      "Diseñamos y desarrollamos sitios web a la medida, desde una página de presentación hasta una tienda en línea completa, preparados para celular y buscadores.",
     features: ["Diseño responsivo", "SEO optimizado", "Velocidad óptima", "Mantenimiento"],
     icono: "Globe",
-    span: "2x2",
+  },
+  {
+    slug: "marketing-digital",
+    numero: "03",
+    principal: true,
+    titulo: "Marketing digital",
+    resumen: "Redes sociales, contenido y publicidad para que te encuentren y te contacten.",
+    descripcion:
+      "Llevamos tu presencia digital: estrategia de contenido, gestión de redes sociales y publicidad, con reportes de lo que está funcionando.",
+    features: ["Estrategia de contenido", "Community manager", "Publicidad digital", "Analytics"],
+    icono: "Megaphone",
   },
   {
     slug: "apps-moviles",
-    numero: "02",
+    numero: "04",
     titulo: "Aplicaciones móviles",
     resumen: "Apps para iOS y Android que conectan con tus clientes.",
     descripcion:
       "Desarrollamos apps nativas y multiplataforma para iOS y Android con las últimas tecnologías.",
     features: ["iOS y Android", "UX/UI moderno", "Integración API", "Soporte continuo"],
     icono: "Smartphone",
-    span: "2x1",
-  },
-  {
-    slug: "sistemas-medida",
-    numero: "03",
-    titulo: "Sistemas a medida",
-    resumen: "Software que automatiza los procesos de tu empresa.",
-    descripcion:
-      "Soluciones personalizadas para automatizar y optimizar los procesos de tu empresa.",
-    features: ["ERP y CRM", "Gestión de inventario", "Facturación", "Reportes"],
-    icono: "Laptop",
-    span: "2x1",
-  },
-  {
-    slug: "redes-sociales",
-    numero: "04",
-    titulo: "Gestión de redes sociales",
-    resumen: "Estrategia y gestión profesional de tus redes.",
-    descripcion:
-      "Estrategias completas de social media para aumentar tu presencia digital y engagement.",
-    features: ["Estrategia de contenido", "Community manager", "Publicidad digital", "Analytics"],
-    icono: "Share2",
-    span: "2x1",
   },
   {
     slug: "diseno-grafico",
     numero: "05",
     titulo: "Diseño gráfico",
     resumen: "Identidad y material que hacen reconocible tu marca.",
-    descripcion:
-      "Branding, identidad corporativa y diseño creativo para destacar tu marca.",
+    descripcion: "Branding, identidad corporativa y diseño creativo para destacar tu marca.",
     features: ["Logo e identidad", "Material publicitario", "Diseño web", "Redes sociales"],
     icono: "Palette",
-    span: "2x1",
-  },
-  {
-    slug: "licencias-microsoft",
-    numero: "06",
-    titulo: "Licencias Microsoft",
-    resumen: "Licencias oficiales para empresas y particulares.",
-    descripcion:
-      "Venta y gestión de licencias oficiales de Microsoft para empresas y particulares.",
-    features: ["Office 365", "Windows", "Azure", "Soporte técnico"],
-    icono: "Key",
-    span: "2x1",
   },
   {
     slug: "consultoria-it",
-    numero: "07",
+    numero: "06",
     titulo: "Consultoría IT",
     resumen: "Asesoría para ordenar tu infraestructura tecnológica.",
     descripcion:
       "Asesoramiento experto para optimizar tu infraestructura tecnológica y procesos digitales.",
     features: ["Auditoría IT", "Estrategia digital", "Ciberseguridad", "Optimización"],
     icono: "Search",
-    span: "1x1",
   },
   {
     slug: "hosting-cloud",
-    numero: "08",
+    numero: "07",
     titulo: "Hosting y cloud",
     resumen: "Infraestructura confiable para que nada se caiga.",
-    descripcion:
-      "Servicios de hosting confiables y soluciones en la nube para tu negocio.",
+    descripcion: "Servicios de hosting confiables y soluciones en la nube para tu negocio.",
     features: ["Hosting web", "Servidores cloud", "Backups", "Migración"],
     icono: "Cloud",
-    span: "1x1",
+  },
+  {
+    slug: "licencias-microsoft",
+    numero: "08",
+    titulo: "Licencias Microsoft",
+    resumen: "Licencias oficiales para empresas y particulares.",
+    descripcion:
+      "Venta y gestión de licencias oficiales de Microsoft para empresas y particulares.",
+    features: ["Office 365", "Windows", "Azure", "Soporte técnico"],
+    icono: "Key",
   },
 ];
+
+export const serviciosPrincipales = servicios.filter((servicio) => servicio.principal);
+export const otrosServicios = servicios.filter((servicio) => !servicio.principal);
 
 export function getServicioBySlug(slug) {
   return servicios.find((servicio) => servicio.slug === slug);

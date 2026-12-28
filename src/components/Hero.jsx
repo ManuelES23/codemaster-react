@@ -1,88 +1,138 @@
+import { useRef } from "react";
 import { Link } from "react-router-dom";
-import { Rocket, Award, Headphones } from "lucide-react";
-import Reveal from "../motion/Reveal";
-import Tilt3D from "../motion/Tilt3D";
-import Parallax from "../motion/Parallax";
-import LogoMarca from "./LogoMarca";
+import { easeInOut, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import Pieza from "./Pieza";
+import Pilar from "./Pilar";
+import { serviciosPrincipales } from "../data/servicios";
 
-const badges = [
-  { icono: Rocket, texto: "Entrega rápida" },
-  { icono: Award, texto: "Calidad premium" },
-  { icono: Headphones, texto: "Soporte continuo" },
-];
+const mezclar = (a, b, t) => a + (b - a) * t;
 
-// Base layer of the page: no `sticky`, no pin — it's the first thing on
-// screen at load, so it doesn't need a scroll-triggered entrance either.
-// See Home.jsx for why the sections after it use SectionSlide instead of
-// the sticky-stack this used to be.
-const Hero = () => (
-  <section className="relative bg-ink-0 pt-28 pb-16 md:pt-36 md:pb-24">
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div className="grid items-center gap-12 lg:grid-cols-2">
-        <div>
-          <Reveal as="span" className="mb-5 inline-block rounded-pill border border-brand/30 bg-brand/12 px-4 py-1.5 text-xs font-semibold tracking-[0.14em] text-brand uppercase">
-            Transformación digital
-          </Reveal>
+const Texto = () => (
+  <>
+    <h1 className="font-display text-[clamp(2.1rem,4.6vw,4.25rem)] leading-[1.02] font-extrabold tracking-[-0.03em] text-balance text-fg">
+      Sistemas, webs y marketing que encajan con tu empresa
+    </h1>
+    <p className="mt-5 max-w-md text-lg leading-relaxed text-fg-muted">
+      Los hacemos a la medida, a partir de cómo trabajas hoy. Desde Los Mochis, para donde haga falta.
+    </p>
+    <div className="mt-7 flex flex-wrap gap-3">
+      <Link
+        to="/contacto"
+        className="inline-flex min-h-13 items-center bg-brand px-7 font-bold text-fg transition-colors hover:bg-brand-hover"
+      >
+        Cuéntanos tu proyecto
+      </Link>
+      <Link
+        to="/servicios"
+        className="inline-flex min-h-13 items-center border border-line-strong px-7 max-md:[@media(max-height:780px)]:hidden font-bold text-fg transition-colors hover:border-fg"
+      >
+        Nuestros servicios
+      </Link>
+    </div>
+  </>
+);
 
-          <Reveal delay={0.05}>
-            <h1 className="font-display text-4xl leading-[1.12] font-bold tracking-[-0.02em] text-fg md:text-6xl">
-              Soluciones <span className="text-brand">digitales</span><br />para tu empresa
-            </h1>
-          </Reveal>
+const Pilares = ({ className = "" }) => (
+  <ul className={`grid grid-rows-3 lg:grid-cols-3 lg:grid-rows-1 ${className}`}>
+    {serviciosPrincipales.map((servicio, indice) => (
+      <li key={servicio.slug} className="min-h-0">
+        <Pilar servicio={servicio} indice={indice} />
+      </li>
+    ))}
+  </ul>
+);
 
-          <Reveal as="p" delay={0.12} className="mt-5 max-w-lg leading-relaxed text-fg-muted">
-            Web, aplicaciones y sistemas a medida. Desde Los Mochis, para donde haga falta.
-          </Reveal>
-
-          <Reveal delay={0.18} className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link
-              to="/servicios"
-              className="rounded-btn bg-brand px-7 py-3.5 text-center font-semibold text-ink-0 transition-colors hover:bg-brand-hover"
-            >
-              Nuestros servicios
-            </Link>
-            <Link
-              to="/contacto"
-              className="rounded-btn border border-line-strong px-7 py-3.5 text-center font-semibold text-fg transition-colors hover:border-brand hover:text-brand"
-            >
-              Contáctanos
-            </Link>
-          </Reveal>
-
-          <Reveal delay={0.24} once={false} className="mt-10 grid grid-cols-3 gap-3">
-            {badges.map(({ icono: Icono, texto }) => (
-              <div
-                key={texto}
-                className="flex flex-col items-center gap-2 rounded-card border border-card-border bg-card px-3 py-4 text-center"
-              >
-                <Icono className="h-5 w-5 text-brand" aria-hidden="true" />
-                <span className="text-xs font-semibold text-fg">{texto}</span>
-              </div>
-            ))}
-          </Reveal>
-        </div>
-
-        <div className="relative hidden lg:block">
-          <div className="pointer-events-none absolute inset-0 overflow-visible" aria-hidden="true">
-            <Parallax offset={140} className="absolute -top-14 -right-14 h-80 w-80">
-              <div className="h-80 w-80 rounded-full bg-brand/40 blur-2xl" />
-            </Parallax>
-            <Parallax offset={70} className="absolute -bottom-16 -left-16 h-64 w-64">
-              <div className="h-64 w-64 rounded-full bg-brand/25 blur-2xl" />
-            </Parallax>
-          </div>
-
-          <Reveal delay={0.1} once={false}>
-            <Tilt3D max={12}>
-              <div className="relative rounded-panel border border-card-border bg-card p-12">
-                <LogoMarca variante="isotipo" className="mx-auto h-32" />
-              </div>
-            </Tilt3D>
-          </Reveal>
-        </div>
+// Con movimiento reducido no hay recorrido: el logo y los servicios se
+// muestran uno debajo del otro, ya colocados.
+const HeroEstatico = () => (
+  <section className="bg-ink-0 pt-28">
+    <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 sm:px-6 md:grid-cols-2 lg:px-8">
+      <div>
+        <Texto />
+      </div>
+      <div className="relative mx-auto aspect-[102/120] h-72 text-brand md:h-96">
+        <Pieza lado="izquierda" className="absolute inset-0 h-full w-full overflow-visible" />
+        <Pieza lado="derecha" className="absolute inset-0 h-full w-full overflow-visible" />
       </div>
     </div>
+    <Pilares className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:min-h-96 lg:px-8" />
   </section>
 );
+
+// La sección mide 340svh y su contenido, que siempre cabe en una pantalla,
+// queda fijo mientras se recorre: el isotipo se abre y descubre los tres
+// servicios principales.
+const HeroAnimado = () => {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+
+  const avance = useTransform(scrollYProgress, [0, 0.72], [0, 1], { ease: easeInOut });
+  const textoOpacidad = useTransform(scrollYProgress, [0, 0.22], [1, 0]);
+  const textoX = useTransform(scrollYProgress, [0, 0.72], [0, -160]);
+  const textoVisible = useTransform(scrollYProgress, (p) => (p > 0.23 ? "hidden" : "visible"));
+
+  // --hx y --hy: dónde descansa el logo antes de abrirse, según la pantalla.
+  const centro = useTransform(
+    avance,
+    (v) => `translate(calc(var(--hx) * ${1 - v}), calc(var(--hy) * ${1 - v} + ${v * 4}svh))`
+  );
+  const izquierda = useTransform(
+    avance,
+    (v) => `translate(${-58 * v}vw, ${-33 * v}svh) scale(${mezclar(1, 1.35, v)})`
+  );
+  const derecha = useTransform(
+    avance,
+    (v) => `translate(${58 * v}vw, ${33 * v}svh) scale(${mezclar(1, 1.35, v)})`
+  );
+  const panelEscala = useTransform(avance, [0, 1], [0.12, 1]);
+  const panelOpacidad = useTransform(avance, [0, 0.07], [0, 1]);
+  const panelVisible = useTransform(avance, (v) => (v < 0.01 ? "hidden" : "visible"));
+  const panelClics = useTransform(avance, (v) => (v > 0.9 ? "auto" : "none"));
+
+  return (
+    <section ref={ref} className="relative h-[340svh] bg-ink-0">
+      <div className="sticky top-0 h-svh overflow-hidden [--hx:0vw] [--hy:22svh] max-md:[@media(max-height:780px)]:[--hy:30svh] md:[--hx:24vw] md:[--hy:4svh]">
+        <motion.div
+          style={{ opacity: textoOpacidad, x: textoX, visibility: textoVisible }}
+          className="absolute inset-x-0 top-24 z-20 md:top-1/2 md:-translate-y-1/2"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="md:w-1/2">
+              <Texto />
+            </div>
+          </div>
+        </motion.div>
+
+        <motion.div
+          style={{ transform: centro }}
+          className="pointer-events-none absolute inset-0 grid place-items-center"
+        >
+          <motion.div
+            style={{
+              scale: panelEscala,
+              opacity: panelOpacidad,
+              visibility: panelVisible,
+              pointerEvents: panelClics,
+            }}
+            className="col-start-1 row-start-1 h-[72svh] w-[min(92vw,80rem)] lg:h-[62svh]"
+          >
+            <Pilares className="h-full" />
+          </motion.div>
+          <div className="relative col-start-1 row-start-1 aspect-[102/120] h-[38svh] text-brand max-md:[@media(max-height:780px)]:h-[28svh] md:h-[62svh]">
+            <motion.div style={{ transform: izquierda }} className="absolute inset-0">
+              <Pieza lado="izquierda" className="h-full w-full overflow-visible" />
+            </motion.div>
+            <motion.div style={{ transform: derecha }} className="absolute inset-0">
+              <Pieza lado="derecha" className="h-full w-full overflow-visible" />
+            </motion.div>
+          </div>
+        </motion.div>
+
+      </div>
+    </section>
+  );
+};
+
+const Hero = () => (useReducedMotion() ? <HeroEstatico /> : <HeroAnimado />);
 
 export default Hero;

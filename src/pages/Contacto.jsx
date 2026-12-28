@@ -24,17 +24,14 @@ const Contacto = () => {
     <div className="bg-ink-0 min-h-screen">
       <Seo
         title="Contacto | CodeMaster"
-        description="Contáctanos para cotizar tu proyecto de desarrollo web, apps móviles o sistemas a medida. Atendemos desde Los Mochis, Sinaloa. Llama al +52 668 131 6931 o escríbenos."
+        description="Contáctanos para cotizar tu sistema a la medida, página web o marketing digital. Atendemos desde Los Mochis, Sinaloa. Llama al +52 668 131 6931 o escríbenos."
         path="/contacto"
       />
       {/* Hero Section */}
       <section className="border-b border-line bg-ink-0 pt-28 pb-14 md:pt-36 md:pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="mb-6 text-xs font-semibold tracking-[0.14em] text-brand uppercase">
-            Contacto
-          </p>
           <Reveal>
-            <h1 className="font-display text-4xl font-bold tracking-[-0.02em] text-fg md:text-6xl">
+            <h1 className="font-display text-4xl leading-none font-extrabold tracking-[-0.03em] text-balance text-fg md:text-7xl">
               Contáctanos
             </h1>
           </Reveal>
@@ -65,7 +62,7 @@ const Contacto = () => {
                     <Mail className="w-8 h-8 text-brand" />
                   </div>
                   <div>
-                    <h4 className="font-display text-fg font-semibold mb-1">Email</h4>
+                    <h3 className="font-display text-fg font-semibold mb-1">Email</h3>
                     <p className="text-fg-muted">manuel@codemaster.com.mx</p>
                   </div>
                 </div>
@@ -75,7 +72,7 @@ const Contacto = () => {
                     <Phone className="w-8 h-8 text-brand" />
                   </div>
                   <div>
-                    <h4 className="font-display text-fg font-semibold mb-1">Teléfono</h4>
+                    <h3 className="font-display text-fg font-semibold mb-1">Teléfono</h3>
                     <p className="text-fg-muted">+52 668 131 6931</p>
                   </div>
                 </div>
@@ -96,7 +93,7 @@ const Contacto = () => {
                     </svg>
                   </div>
                   <div>
-                    <h4 className="font-display text-fg font-semibold mb-1">WhatsApp</h4>
+                    <h3 className="font-display text-fg font-semibold mb-1">WhatsApp</h3>
                     <p className="text-fg-muted group-hover:text-fg transition-colors">
                       Chatea con nosotros
                     </p>
@@ -108,7 +105,7 @@ const Contacto = () => {
                     <MapPin className="w-8 h-8 text-brand" />
                   </div>
                   <div>
-                    <h4 className="font-display text-fg font-semibold mb-1">Ubicación</h4>
+                    <h3 className="font-display text-fg font-semibold mb-1">Ubicación</h3>
                     <p className="text-fg-muted">
                       Los Mochis, Ahome, Sinaloa, México
                     </p>
@@ -120,7 +117,7 @@ const Contacto = () => {
                     <Clock className="w-8 h-8 text-brand" />
                   </div>
                   <div>
-                    <h4 className="font-display text-fg font-semibold mb-1">Horario</h4>
+                    <h3 className="font-display text-fg font-semibold mb-1">Horario</h3>
                     <p className="text-fg-muted">
                       Lun - Vie: 9:00 AM - 6:00 PM
                     </p>
@@ -162,7 +159,7 @@ const Contacto = () => {
                     onChange={handleChange}
                     required
                     placeholder="Juan Pérez"
-                    className="w-full rounded-btn border border-line bg-ink-1 px-4 py-3 text-fg transition-colors placeholder:text-fg-subtle focus:border-brand"
+                    className="w-full rounded-btn border border-campo bg-ink-0 px-4 py-3 text-fg transition-colors placeholder:text-fg-subtle focus:border-brand"
                   />
                 </div>
 
@@ -182,7 +179,7 @@ const Contacto = () => {
                       onChange={handleChange}
                       required
                       placeholder="tu@email.com"
-                      className="w-full rounded-btn border border-line bg-ink-1 px-4 py-3 text-fg transition-colors placeholder:text-fg-subtle focus:border-brand"
+                      className="w-full rounded-btn border border-campo bg-ink-0 px-4 py-3 text-fg transition-colors placeholder:text-fg-subtle focus:border-brand"
                     />
                   </div>
 
@@ -200,7 +197,7 @@ const Contacto = () => {
                       value={formData.telefono}
                       onChange={handleChange}
                       placeholder="+52 668 000 0000"
-                      className="w-full rounded-btn border border-line bg-ink-1 px-4 py-3 text-fg transition-colors placeholder:text-fg-subtle focus:border-brand"
+                      className="w-full rounded-btn border border-campo bg-ink-0 px-4 py-3 text-fg transition-colors placeholder:text-fg-subtle focus:border-brand"
                     />
                   </div>
                 </div>
@@ -219,7 +216,7 @@ const Contacto = () => {
                     value={formData.empresa}
                     onChange={handleChange}
                     placeholder="Nombre de tu empresa"
-                    className="w-full rounded-btn border border-line bg-ink-1 px-4 py-3 text-fg transition-colors placeholder:text-fg-subtle focus:border-brand"
+                    className="w-full rounded-btn border border-campo bg-ink-0 px-4 py-3 text-fg transition-colors placeholder:text-fg-subtle focus:border-brand"
                   />
                 </div>
 
@@ -236,13 +233,13 @@ const Contacto = () => {
                     value={formData.servicio}
                     onChange={handleChange}
                     required
-                    className="w-full rounded-btn border border-line bg-ink-1 px-4 py-3 text-fg transition-colors focus:border-brand"
+                    className="w-full rounded-btn border border-campo bg-ink-0 px-4 py-3 text-fg transition-colors focus:border-brand"
                   >
                     <option value="">Selecciona un servicio</option>
-                    <option value="web">Desarrollo web</option>
+                    <option value="sistema">Sistema a la medida</option>
+                    <option value="web">Página web</option>
+                    <option value="marketing">Marketing digital</option>
                     <option value="app">Aplicación móvil</option>
-                    <option value="sistema">Sistema a medida</option>
-                    <option value="redes">Gestión de redes sociales</option>
                     <option value="microsoft">Licencias Microsoft</option>
                     <option value="consultoria">Consultoría IT</option>
                     <option value="otro">Otro</option>
@@ -264,13 +261,13 @@ const Contacto = () => {
                     required
                     rows="5"
                     placeholder="Cuéntanos sobre tu proyecto..."
-                    className="w-full rounded-btn border border-line bg-ink-1 px-4 py-3 text-fg transition-colors placeholder:text-fg-subtle focus:border-brand resize-none"
+                    className="w-full rounded-btn border border-campo bg-ink-0 px-4 py-3 text-fg transition-colors placeholder:text-fg-subtle focus:border-brand resize-none"
                   ></textarea>
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full rounded-btn bg-brand py-4 font-semibold text-ink-0 transition-colors hover:bg-brand-hover"
+                  className="w-full rounded-btn bg-brand py-4 font-bold text-fg transition-colors hover:bg-brand-hover"
                 >
                   Enviar mensaje
                 </button>

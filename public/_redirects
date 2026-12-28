@@ -2,5 +2,8 @@
 /sitemap.xml  /sitemap.xml  200
 /robots.txt   /robots.txt   200
 
+# La página de redes sociales ahora es la de marketing digital
+/servicios/redes-sociales  /servicios/marketing-digital  301
+
 # Cada ruta real tiene su propio HTML prerenderizado; lo demás es un 404
 /*    /404.html   404

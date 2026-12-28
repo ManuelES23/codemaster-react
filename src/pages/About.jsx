@@ -1,17 +1,8 @@
-import {
-  Share2,
-  Key,
-  Search,
-  Globe,
-  Smartphone,
-  Laptop,
-  Target,
-  Shield,
-  Gem,
-} from "lucide-react";
+import { Target, Shield, Gem } from "lucide-react";
 import { Link } from "react-router-dom";
 import Seo from "../components/Seo";
 import Reveal from "../motion/Reveal";
+import { Principales } from "../components/ServiciosPiezas";
 import CardLift from "../motion/CardLift";
 
 const About = () => {
@@ -19,17 +10,14 @@ const About = () => {
     <div className='bg-ink-0 min-h-screen'>
       <Seo
         title="Sobre Nosotros | CodeMaster"
-        description="CodeMaster es una empresa de soluciones digitales en Los Mochis, Sinaloa. Conoce quiénes somos, nuestra misión y el equipo detrás del desarrollo web, apps y sistemas a medida."
+        description="CodeMaster es una empresa de soluciones digitales en Los Mochis, Sinaloa. Conoce quiénes somos, nuestra misión y el equipo detrás de nuestros sistemas a la medida, páginas web y marketing digital."
         path="/nosotros"
       />
       {/* Hero Section */}
       <section className='border-b border-line bg-ink-0 pt-28 pb-14 md:pt-36 md:pb-20'>
         <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
-          <p className='mb-6 text-xs font-semibold tracking-[0.14em] text-brand uppercase'>
-            Nosotros
-          </p>
           <Reveal>
-            <h1 className='font-display text-4xl font-bold tracking-[-0.02em] text-fg md:text-6xl'>
+            <h1 className='font-display text-4xl leading-none font-extrabold tracking-[-0.03em] text-balance text-fg md:text-7xl'>
               Sobre <span className='text-brand'>CodeMaster</span>
             </h1>
           </Reveal>
@@ -48,19 +36,17 @@ const About = () => {
               ¿Quiénes <span className='text-brand'>somos</span>?
             </h2>
             <p className='text-fg-muted text-lg leading-relaxed'>
-              CodeMaster es una empresa líder en soluciones digitales,
+              CodeMaster es una empresa de soluciones digitales,
               especializada en transformar ideas en productos tecnológicos
               exitosos. Con un equipo de profesionales altamente capacitados,
               ayudamos a empresas y emprendedores a alcanzar sus objetivos
-              mediante el desarrollo de páginas web, aplicaciones móviles,
-              sistemas personalizados y estrategias digitales efectivas.
+              mediante sistemas a la medida, páginas web y marketing digital.
             </p>
           </Reveal>
 
           {/* Mission and Vision Grid */}
           <div className='grid grid-cols-1 md:grid-cols-2 gap-8 mb-16'>
-            <Reveal
-             once={false}>
+            <Reveal>
               <CardLift className='bg-card border border-card-border rounded-card p-8 h-full'>
               <h2 className='font-display text-2xl font-bold text-fg mb-4'>
                 Nuestra <span className='text-brand'>misión</span>
@@ -76,8 +62,7 @@ const About = () => {
             </Reveal>
 
             <Reveal
-              delay={0.15}
-             once={false}>
+              delay={0.15}>
               <CardLift className='bg-card border border-card-border rounded-card p-8 h-full'>
               <h2 className='font-display text-2xl font-bold text-fg mb-4'>
                 Nuestra <span className='text-brand'>visión</span>
@@ -102,8 +87,7 @@ const About = () => {
               Nuestros <span className='text-brand'>valores</span>
             </Reveal>
             <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6'>
-              <Reveal
-               once={false}>
+              <Reveal>
                 <CardLift className='bg-card border border-card-border rounded-card p-6 h-full group'>
                 <div className='text-brand text-4xl font-bold mb-4 motion-safe:group-hover:scale-110 transition-transform duration-300'>
                   01
@@ -119,8 +103,7 @@ const About = () => {
               </Reveal>
 
               <Reveal
-                delay={0.1}
-               once={false}>
+                delay={0.1}>
                 <CardLift className='bg-card border border-card-border rounded-card p-6 h-full group'>
                 <div className='text-brand text-4xl font-bold mb-4 motion-safe:group-hover:scale-110 transition-transform duration-300'>
                   02
@@ -136,8 +119,7 @@ const About = () => {
               </Reveal>
 
               <Reveal
-                delay={0.2}
-               once={false}>
+                delay={0.2}>
                 <CardLift className='bg-card border border-card-border rounded-card p-6 h-full group'>
                 <div className='text-brand text-4xl font-bold mb-4 motion-safe:group-hover:scale-110 transition-transform duration-300'>
                   03
@@ -153,8 +135,7 @@ const About = () => {
               </Reveal>
 
               <Reveal
-                delay={0.3}
-               once={false}>
+                delay={0.3}>
                 <CardLift className='bg-card border border-card-border rounded-card p-6 h-full group'>
                 <div className='text-brand text-4xl font-bold mb-4 motion-safe:group-hover:scale-110 transition-transform duration-300'>
                   04
@@ -171,128 +152,11 @@ const About = () => {
             </div>
           </div>
 
-          {/* Services Overview */}
           <div className='mb-16'>
-            <Reveal
-              as='h2'
-              className='font-display text-3xl md:text-4xl font-bold text-fg mb-12 text-center'
-            >
+            <h2 className='font-display text-3xl md:text-4xl font-bold text-fg mb-12 text-center'>
               ¿Qué <span className='text-brand'>ofrecemos</span>?
-            </Reveal>
-
-            {/* Services Grid with Images */}
-            <div className='grid grid-cols-1 md:grid-cols-3 gap-8 mb-8'>
-              <Reveal
-               once={false}>
-                <CardLift className='bg-card border border-card-border rounded-card overflow-hidden h-full'>
-                <img
-                  src='/img/mk-redes.jpg'
-                  alt='Gestión de Redes Sociales'
-                  className='w-full h-48 object-cover'
-                  loading='lazy'
-                  decoding='async'
-                  width='3000'
-                  height='3000'
-                />
-                <div className='p-6'>
-                  <div className='mb-3'>
-                    <Share2 className='w-10 h-10 text-brand' />
-                  </div>
-                  <h4 className='font-display text-fg font-semibold text-lg'>
-                    Redes sociales
-                  </h4>
-                  <p className='text-fg-muted text-sm mt-2'>
-                    Gestión profesional de tu presencia digital
-                  </p>
-                </div>
-                </CardLift>
-              </Reveal>
-
-              <Reveal
-                delay={0.15}
-               once={false}>
-                <CardLift className='bg-card border border-card-border rounded-card overflow-hidden h-full'>
-                <img
-                  src='/img/office.jpeg'
-                  alt='Licencias Microsoft'
-                  className='w-full h-48 object-cover'
-                />
-                <div className='p-6'>
-                  <div className='mb-3'>
-                    <Key className='w-10 h-10 text-brand' />
-                  </div>
-                  <h4 className='font-display text-fg font-semibold text-lg'>
-                    Licencias Microsoft
-                  </h4>
-                  <p className='text-fg-muted text-sm mt-2'>
-                    Soluciones oficiales para tu empresa
-                  </p>
-                </div>
-                </CardLift>
-              </Reveal>
-
-              <Reveal
-                delay={0.3}
-               once={false}>
-                <CardLift className='bg-card border border-card-border rounded-card overflow-hidden h-full'>
-                <img
-                  src='/img/aseasoramientoti.jpeg'
-                  alt='Consultoría IT'
-                  className='w-full h-48 object-cover'
-                />
-                <div className='p-6'>
-                  <div className='mb-3'>
-                    <Search className='w-10 h-10 text-brand' />
-                  </div>
-                  <h4 className='font-display text-fg font-semibold text-lg'>
-                    Consultoría IT
-                  </h4>
-                  <p className='text-fg-muted text-sm mt-2'>
-                    Asesoramiento experto en tecnología
-                  </p>
-                </div>
-                </CardLift>
-              </Reveal>
-            </div>
-
-            {/* Additional Services */}
-            <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-4'>
-              <Reveal
-               once={false}>
-                <CardLift className='bg-card border border-card-border rounded-card p-6 text-center h-full'>
-                <div className='flex justify-center mb-3'>
-                  <Globe className='w-10 h-10 text-brand' />
-                </div>
-                <h4 className='font-display text-fg font-semibold text-sm'>
-                  Desarrollo web
-                </h4>
-                </CardLift>
-              </Reveal>
-              <Reveal
-                delay={0.1}
-               once={false}>
-                <CardLift className='bg-card border border-card-border rounded-card p-6 text-center h-full'>
-                <div className='flex justify-center mb-3'>
-                  <Smartphone className='w-10 h-10 text-brand' />
-                </div>
-                <h4 className='font-display text-fg font-semibold text-sm'>
-                  Apps móviles
-                </h4>
-                </CardLift>
-              </Reveal>
-              <Reveal
-                delay={0.2}
-               once={false}>
-                <CardLift className='bg-card border border-card-border rounded-card p-6 text-center h-full'>
-                <div className='flex justify-center mb-3'>
-                  <Laptop className='w-10 h-10 text-brand' />
-                </div>
-                <h4 className='font-display text-fg font-semibold text-sm'>
-                  Sistemas a medida
-                </h4>
-                </CardLift>
-              </Reveal>
-            </div>
+            </h2>
+            <Principales />
           </div>
 
           {/* Mensaje de Compromiso y Confianza */}
@@ -308,11 +172,10 @@ const About = () => {
                 cumplen expectativas, sino que las superan.
               </p>
               <div className='grid grid-cols-1 md:grid-cols-3 gap-8 mt-12'>
-                <Reveal
-                 once={false}>
+                <Reveal>
                   <CardLift className='bg-card border border-card-border rounded-card p-8 text-center h-full group'>
                   <div className='inline-flex items-center justify-center w-16 h-16 bg-brand rounded-btn mb-4 motion-safe:group-hover:scale-110 transition-transform duration-300'>
-                    <Target className='w-8 h-8 text-ink-0' />
+                    <Target className='w-8 h-8 text-fg' />
                   </div>
                   <h3 className='font-display text-xl font-semibold text-fg mb-3'>
                     Enfoque personalizado
@@ -323,11 +186,10 @@ const About = () => {
                   </CardLift>
                 </Reveal>
                 <Reveal
-                  delay={0.15}
-                 once={false}>
+                  delay={0.15}>
                   <CardLift className='bg-card border border-card-border rounded-card p-8 text-center h-full group'>
                   <div className='inline-flex items-center justify-center w-16 h-16 bg-brand rounded-btn mb-4 motion-safe:group-hover:scale-110 transition-transform duration-300'>
-                    <Shield className='w-8 h-8 text-ink-0' />
+                    <Shield className='w-8 h-8 text-fg' />
                   </div>
                   <h3 className='font-display text-xl font-semibold text-fg mb-3'>
                     Transparencia total
@@ -338,11 +200,10 @@ const About = () => {
                   </CardLift>
                 </Reveal>
                 <Reveal
-                  delay={0.3}
-                 once={false}>
+                  delay={0.3}>
                   <CardLift className='bg-card border border-card-border rounded-card p-8 text-center h-full group'>
                   <div className='inline-flex items-center justify-center w-16 h-16 bg-brand rounded-btn mb-4 motion-safe:group-hover:scale-110 transition-transform duration-300'>
-                    <Gem className='w-8 h-8 text-ink-0' />
+                    <Gem className='w-8 h-8 text-fg' />
                   </div>
                   <h3 className='font-display text-xl font-semibold text-fg mb-3'>
                     Calidad garantizada
@@ -357,7 +218,7 @@ const About = () => {
               <Reveal delay={0.2} className='mt-12'>
                 <Link
                   to='/contacto'
-                  className='inline-block bg-brand hover:bg-brand-hover text-ink-0 font-semibold px-10 py-4 rounded-btn transition-colors duration-300'
+                  className='inline-block bg-brand hover:bg-brand-hover text-fg font-semibold px-10 py-4 rounded-btn transition-colors duration-300'
                 >
                   Comienza tu proyecto hoy
                 </Link>
