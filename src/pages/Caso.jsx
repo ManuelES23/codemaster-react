@@ -3,7 +3,7 @@ import Seo from "../components/Seo";
 import BotonEnlace from "../components/BotonEnlace";
 import Llamada from "../components/Llamada";
 import NoEncontrada from "./NoEncontrada";
-import { casos } from "../data/proyectos";
+import { captura, casos } from "../data/proyectos";
 import Titulo from "../motion/Titulo";
 
 const Bloque = ({ titulo, children }) => (
@@ -38,9 +38,13 @@ const Caso = () => {
         <div className="contenedor pt-[clamp(36px,5vw,64px)]">
           <div data-efecto="cortina" className="rounded-panel">
             <img
-              src={imagen}
+              {...captura(imagen)}
+              sizes="(min-width: 1240px) 1144px, 90vw"
+              width="1707"
+              height="932"
+              fetchPriority="high"
               alt={`Sitio de ${caso.nombre} en computadora`}
-              className="w-full rounded-panel border-b-12 border-brand"
+              className="h-auto w-full rounded-panel border-b-12 border-brand"
             />
           </div>
         </div>

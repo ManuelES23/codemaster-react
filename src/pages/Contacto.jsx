@@ -11,8 +11,8 @@ const DESPUES = [
 
 const Dato = ({ titulo, children }) => (
   <div data-efecto="traza" className="traza border-t-[3px] py-4 [--grosor:3px]">
-    <dt className="font-bold">{titulo}</dt>
-    <dd className="mt-0.5 font-semibold">{children}</dd>
+    <dt className="texto-marca">{titulo}</dt>
+    <dd className="texto-marca mt-0.5">{children}</dd>
   </div>
 );
 
@@ -27,7 +27,7 @@ const Contacto = () => (
       <div className="contenedor seccion grid items-start gap-x-18 gap-y-12 lg:grid-cols-2">
         <div>
           <Titulo as="h1" inmediato className="titulo-pagina">Cuéntanos cómo trabajas hoy</Titulo>
-          <p data-efecto="sube" data-inmediato="" style={{ "--i": 4 }} className="entrada mt-7 max-w-[32em] font-semibold">
+          <p data-efecto="sube" data-inmediato="" style={{ "--i": 4 }} className="texto-marca mt-7 max-w-[28em]">
             No necesitas saber qué sistema quieres. Con que nos digas qué te está costando trabajo,
             basta.
           </p>

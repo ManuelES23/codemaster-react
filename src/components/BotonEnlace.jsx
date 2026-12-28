@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 
 const TONOS_BOTON = {
-  marca: "boton-marca bg-brand text-sobre-marca",
+  marca: "boton-marca bg-marca-texto text-sobre-marca",
   claro: "boton-claro bg-white text-ink-0",
   oscuro: "boton-oscuro bg-ink-0 text-fg",
 };

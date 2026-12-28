@@ -15,7 +15,7 @@ const ComoTrabajamos = () => (
       <Titulo className="titulo-seccion max-w-[14em] text-balance">
         Primero tu proceso, después el código
       </Titulo>
-      <ol className="mt-9 grid gap-x-8 gap-y-6.5 font-semibold sm:mt-14 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-3">
+      <ol className="mt-9 grid gap-x-8 gap-y-6.5 sm:mt-14 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-3">
         {PASOS.map(([titulo, texto], indice) => (
           <li
             key={titulo}
@@ -26,8 +26,8 @@ const ComoTrabajamos = () => (
             <span className="row-span-2 text-[56px] leading-none font-bold tracking-[-0.03em]" aria-hidden="true">
               {indice + 1}
             </span>
-            <h3 className="mt-1 mb-1.5 text-2xl leading-tight font-bold sm:mt-3.5">{titulo}</h3>
-            <p className="col-start-2">{texto}</p>
+            <h3 className="mt-1 mb-1.5 text-2xl leading-tight sm:text-[28px] font-bold sm:mt-3.5">{titulo}</h3>
+            <p className="texto-marca col-start-2">{texto}</p>
           </li>
         ))}
       </ol>

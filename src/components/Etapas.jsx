@@ -17,10 +17,10 @@ const Etapas = ({ id, titulo, etapas }) => (
               {indice + 1}
             </span>
             <div>
-              <h3 className="text-2xl leading-tight font-bold">{etapa.titulo}</h3>
-              {etapa.resumen && <p className="mt-1 font-semibold">{etapa.resumen}</p>}
+              <h3 className="text-2xl leading-tight sm:text-[28px] font-bold">{etapa.titulo}</h3>
+              {etapa.resumen && <p className="texto-marca mt-1">{etapa.resumen}</p>}
             </div>
-            <p className="col-start-2 font-semibold lg:col-start-3">{etapa.detalle}</p>
+            <p className="texto-marca col-start-2 lg:col-start-3">{etapa.detalle}</p>
           </li>
         ))}
       </ol>

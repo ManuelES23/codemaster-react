@@ -14,7 +14,7 @@ export const proyectos = [
     resultado:
       "Producto propio en desarrollo activo, sin landing pública todavía — estas capturas son un adelanto de cómo se ve por dentro.",
     tecnologias: ["React", "Laravel", "Tailwind CSS", "WebSockets"],
-    imagen: "/img/proyectos/orkela-dashboard.png",
+    imagen: "/img/proyectos/orkela-dashboard.webp",
     galeria: [
       "/img/proyectos/orkela-dashboard.png",
       "/img/proyectos/orkela-proyectos.png",
@@ -38,7 +38,7 @@ export const proyectos = [
     resultado:
       "Producto propio en desarrollo activo, sin landing pública todavía — estas capturas son un adelanto de cómo se ve por dentro.",
     tecnologias: ["React", "Laravel", "Tailwind CSS", "WebSockets"],
-    imagen: "/img/proyectos/orkela-crops-login.png",
+    imagen: "/img/proyectos/orkela-crops-login.webp",
     galeria: [
       "/img/proyectos/orkela-crops-login.png",
       "/img/proyectos/orkela-crops-select-enterprise.png",
@@ -58,7 +58,7 @@ export const proyectos = [
         "Blog, podcast y cursos dentro del mismo sitio, y un camino directo para agendar consulta.",
         "El manejo de sus redes sociales.",
       ],
-      movil: "/img/proyectos/alfredo-alvarez-movil.jpg",
+      movil: "/img/proyectos/alfredo-alvarez-movil.webp",
       reto: "Necesitaba una presencia digital que transmitiera autoridad fiscal y convirtiera visitas en consultas.",
       hicimos:
         "Su sitio web como especialista en RESICO y CFDI 4.0, y el manejo de sus redes sociales.",
@@ -75,7 +75,7 @@ export const proyectos = [
       "Landing page a medida con servicios, blog, podcast y cursos, y un flujo directo para agendar consulta.",
     resultado: "Sitio en producción en corporativoaa.com.mx.",
     tecnologias: ["React", "Vite", "Tailwind CSS", "Framer Motion"],
-    imagen: "/img/proyectos/alfredo-alvarez.png",
+    imagen: "/img/proyectos/alfredo-alvarez.webp",
     url: "https://corporativoaa.com.mx/",
     esPlantilla: false,
   },
@@ -101,3 +101,9 @@ export const proyectos = [
 // Casos: proyectos que un cliente ya usa. Productos propios: los de la casa.
 export const casos = proyectos.filter((proyecto) => proyecto.caso);
 export const productosPropios = proyectos.filter((proyecto) => proyecto.cliente === "Producto propio");
+
+// Cada captura tiene una versión de 800 px (-800.webp) para pantallas chicas.
+export const captura = (imagen) => ({
+  src: imagen,
+  srcSet: `${imagen.replace(".webp", "-800.webp")} 800w, ${imagen} 1700w`,
+});

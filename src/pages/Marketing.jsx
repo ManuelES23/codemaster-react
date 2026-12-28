@@ -13,7 +13,7 @@ const DESCRIPCION =
   "Perfil de Google, redes sociales y página web para que te encuentre quien ya te está buscando. Marketing digital en Los Mochis, Sinaloa.";
 
 const RESULTADOS = [
-  ["Tu negocio", "Abierto. Fotos, horario y teléfono al día", "bg-brand text-sobre-marca"],
+  ["Tu negocio", "Abierto. Fotos, horario y teléfono al día", "bg-marca-texto text-sobre-marca"],
   ["Otro taller", "Sin fotos ni horario", "bg-[#ededf0] text-[#4a4a52]"],
   ["Otro más", "El teléfono ya no existe", "bg-[#ededf0] text-[#4a4a52]"],
 ];
@@ -179,6 +179,8 @@ const Marketing = () => (
           <Disco className="absolute top-[56%] left-1/2 w-[min(84%,400px)] -translate-1/2" />
           <img
             src="/img/inicio/torre-libretas.webp"
+        srcSet="/img/inicio/torre-libretas-m.webp 290w, /img/inicio/torre-libretas.webp 433w"
+        sizes="(min-width: 913px) 18vw, 165px"
             alt="Torre de libretas, papeles y notas con una computadora encima"
             width="433"
             height="1108"

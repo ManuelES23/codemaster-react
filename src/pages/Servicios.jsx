@@ -11,7 +11,7 @@ const OTROS = [
   ["diseno-grafico", "Diseño gráfico", "Que tu negocio se reconozca en todos lados.", "Logotipo, identidad y material impreso o para redes."],
 ];
 
-const enlace = "font-semibold underline underline-offset-4";
+const enlace = "font-bold underline underline-offset-4";
 
 const Servicios = () => (
   <div className="bg-ink-0">
@@ -57,7 +57,7 @@ const Servicios = () => (
       <div className="mt-11 grid gap-6 md:grid-cols-2">
         <div data-efecto="carta" style={{ "--lado": -1 }} className="tarjeta elevable bg-brand text-sobre-marca">
           <h3 className="subtitulo">Sistemas a la medida</h3>
-          <p className="mt-3 mb-6.5 font-semibold">
+          <p className="texto-marca mt-3 mb-6.5">
             También{" "}
             <Link to="/servicios/apps-moviles" className={enlace}>
               aplicaciones para celular

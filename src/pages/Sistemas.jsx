@@ -12,7 +12,7 @@ const DESCRIPCION =
 
 const PEDIDOS = [
   ["Pedido 118", "Sale a las 11:00", "En ruta", "bg-ink-0 text-fg"],
-  ["Pedido 119", "Falta una pieza", "Detenido", "bg-brand text-sobre-marca"],
+  ["Pedido 119", "Falta una pieza", "Detenido", "bg-marca-texto text-sobre-marca"],
   ["Pedido 120", "Entregado y firmado", "Listo", "bg-[#dcdce0] text-ink-0"],
 ];
 
