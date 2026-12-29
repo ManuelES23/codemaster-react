@@ -14,7 +14,7 @@ const CREENCIAS = [
 const About = () => (
   <div className="bg-ink-0">
     <Seo
-      title="Nosotros: primero escuchamos | CodeMaster"
+      title="Quiénes somos, en Los Mochis, Sinaloa | CodeMaster"
       description="CodeMaster, de Los Mochis, Sinaloa. Sistemas a la medida y marketing digital para negocios. Primero entendemos tu proceso, después programamos."
       path="/nosotros"
     />

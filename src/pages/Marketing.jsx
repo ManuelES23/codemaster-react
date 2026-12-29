@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { MapPin, Search } from "lucide-react";
-import Seo, { SITE_NAME, SITE_URL } from "../components/Seo";
+import Seo from "../components/Seo";
+import { datosServicio } from "../components/datosServicio";
 import BotonEnlace from "../components/BotonEnlace";
 import Etapas from "../components/Etapas";
 import Llamada from "../components/Llamada";
@@ -72,18 +73,10 @@ const Celular = () => (
 const Marketing = () => (
   <div className="bg-ink-0">
     <Seo
-      title="Marketing digital para negocios locales | CodeMaster"
+      title="Marketing digital en Los Mochis, Sinaloa | CodeMaster"
       description={DESCRIPCION}
       path={PATH}
-      jsonLd={{
-        "@context": "https://schema.org",
-        "@type": "Service",
-        name: "Marketing digital",
-        description: DESCRIPCION,
-        provider: { "@type": "ProfessionalService", name: SITE_NAME, url: `${SITE_URL}/` },
-        areaServed: "MX",
-        url: `${SITE_URL}${PATH}`,
-      }}
+      jsonLd={datosServicio({ nombre: "Marketing digital", descripcion: DESCRIPCION, path: PATH })}
     />
 
     <section className="contenedor portadilla grid items-center gap-[clamp(40px,6vw,72px)] lg:grid-cols-2">
@@ -92,8 +85,8 @@ const Marketing = () => (
           Que te encuentre quien <span className="text-brand">ya te está buscando</span>
         </Titulo>
         <p data-efecto="sube" data-inmediato="" style={{ "--i": 4 }} className="entrada mt-7 max-w-[32em] text-fg-muted">
-          Tu perfil de Google, tus redes y tu página, con la misma información, la misma imagen y
-          alguien al pendiente.
+          Marketing digital para negocios de Los Mochis y sus alrededores. Tu perfil de Google, tus
+          redes y tu página, con la misma información y alguien al pendiente.
         </p>
         <BotonEnlace href={WHATSAPP_URL} className="mt-9">
           Pregunta por este servicio

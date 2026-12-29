@@ -16,6 +16,7 @@ import Servicios from "./pages/Servicios";
 import ServicioDetalle from "./pages/ServicioDetalle";
 import Sistemas from "./pages/Sistemas";
 import Marketing from "./pages/Marketing";
+import Web from "./pages/Web";
 import Casos from "./pages/Casos";
 import Caso from "./pages/Caso";
 import Aprende from "./pages/Aprende";
@@ -66,6 +67,7 @@ function AppContent() {
               <Route path="/servicios" element={<Servicios />} />
               <Route path="/servicios/sistemas-medida" element={<Sistemas />} />
               <Route path="/servicios/marketing-digital" element={<Marketing />} />
+              <Route path="/servicios/desarrollo-web" element={<Web />} />
               <Route path="/servicios/:id" element={<ServicioDetalle />} />
               <Route path="/casos" element={<Casos />} />
               <Route path="/casos/:slug" element={<Caso />} />

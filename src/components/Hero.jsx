@@ -10,8 +10,8 @@ const Hero = () => (
         Tu negocio no cabe en un <span className="text-brand">sistema genérico</span>
       </Titulo>
       <p data-efecto="sube" data-inmediato="" style={{ "--i": 4 }} className="mt-7 max-w-[30em] text-[clamp(18px,1.5vw,21px)] text-fg-muted">
-        Diseñamos sistemas a la medida. Primero entendemos cómo trabajas, después lo construimos y
-        acompañamos a tu equipo hasta que lo use.
+        Hacemos sistemas a la medida en Los Mochis, Sinaloa. Primero entendemos cómo trabajas,
+        después lo construimos y acompañamos a tu equipo hasta que lo use.
       </p>
       <div data-efecto="sube" data-inmediato="" style={{ "--i": 6 }} className="mt-9 flex flex-wrap gap-3.5">
         <BotonEnlace href={WHATSAPP_URL}>Platiquemos por WhatsApp</BotonEnlace>

@@ -16,7 +16,7 @@ const enlace = "font-bold underline underline-offset-4";
 const Servicios = () => (
   <div className="bg-ink-0">
     <Seo
-      title="Otros servicios: hosting, licencias y diseño | CodeMaster"
+      title="Hosting, licencias y diseño en Los Mochis | CodeMaster"
       description="Hosting y nube, licencias Microsoft, consultoría y diseño gráfico. Servicios que acompañan a un sistema o a una página, también por separado."
       path="/servicios"
     />
@@ -25,7 +25,8 @@ const Servicios = () => (
         Lo demás que <span className="text-brand">también resolvemos</span>
       </Titulo>
       <p data-efecto="sube" data-inmediato="" style={{ "--i": 4 }} className="entrada mt-7 max-w-[32em] text-fg-muted">
-        Servicios que acompañan a un sistema o a una página. También los puedes pedir por separado.
+        Servicios para negocios de Los Mochis que acompañan a un sistema o a una página. También los
+        puedes pedir por separado.
       </p>
     </section>
 

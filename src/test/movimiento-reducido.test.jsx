@@ -69,7 +69,8 @@ const paginasLegales = [
   ["Home", "/"],
   ["Servicios", "/servicios"],
   ["Casos", "/casos"],
-  ["ServicioDetalle", "/servicios/desarrollo-web"],
+  ["ServicioDetalle", "/servicios/apps-moviles"],
+  ["Web", "/servicios/desarrollo-web"],
 ];
 
 describe("prefers-reduced-motion: cero elementos desplazados", () => {

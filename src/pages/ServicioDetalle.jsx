@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import ICONOS from "../components/iconos";
-import Seo, { SITE_URL, SITE_NAME } from "../components/Seo";
+import Seo from "../components/Seo";
+import { datosServicio } from "../components/datosServicio";
 import Llamada from "../components/Llamada";
 import BentoGrid from "../components/BentoGrid";
 import BentoCard from "../components/BentoCard";
@@ -39,35 +40,14 @@ const ServicioDetalle = () => {
   const Icono = ICONOS[servicio.icono] ?? ICONOS.Circle;
   const otros = servicios.filter((s) => s.slug !== servicio.slug).slice(0, 3);
   const path = `/servicios/${servicio.slug}`;
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Service",
-        name: servicio.titulo,
-        description: servicio.descripcion,
-        provider: { "@type": "ProfessionalService", name: SITE_NAME, url: `${SITE_URL}/` },
-        areaServed: "MX",
-        url: `${SITE_URL}${path}`,
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Inicio", item: `${SITE_URL}/` },
-          { "@type": "ListItem", position: 2, name: "Servicios", item: `${SITE_URL}/servicios` },
-          { "@type": "ListItem", position: 3, name: servicio.titulo, item: `${SITE_URL}${path}` },
-        ],
-      },
-    ],
-  };
 
   return (
     <div className="bg-ink-0">
       <Seo
-        title={`${servicio.titulo} | CodeMaster`}
-        description={servicio.seo ?? servicio.descripcion}
+        title={`${servicio.tituloSeo} | CodeMaster`}
+        description={servicio.seo}
         path={path}
-        jsonLd={jsonLd}
+        jsonLd={datosServicio({ nombre: servicio.titulo, descripcion: servicio.seo, path })}
       />
       <section className="border-b border-line pt-28 pb-14 md:pt-36 md:pb-20">
         <div className="contenedor">
