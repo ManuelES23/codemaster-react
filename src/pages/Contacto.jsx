@@ -19,7 +19,7 @@ const Dato = ({ titulo, children }) => (
 const Contacto = () => (
   <div className="bg-ink-0 pt-20">
     <Seo
-      title="Contacto: cuéntanos cómo trabajas hoy | CodeMaster"
+      title="Contacto en Los Mochis, Sinaloa | CodeMaster"
       description={`Escríbenos por WhatsApp al ${TELEFONO} o llena el formulario. Te contestamos en menos de 24 horas entre semana. Los Mochis, Sinaloa.`}
       path="/contacto"
     />

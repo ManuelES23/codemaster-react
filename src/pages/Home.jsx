@@ -13,7 +13,7 @@ import ContactoRapido from "../components/inicio/ContactoRapido";
 const Home = () => (
   <div className="bg-ink-0">
     <Seo
-      title="Sistemas a la medida, páginas web y marketing digital | CodeMaster"
+      title="Sistemas a la medida y páginas web en Los Mochis | CodeMaster"
       description="Sistemas a la medida, páginas web y marketing digital para empresas. CodeMaster, en Los Mochis, Sinaloa. Cuéntanos tu proyecto y recibe una propuesta por escrito."
       path="/"
     />

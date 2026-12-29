@@ -1,4 +1,5 @@
-import Seo, { SITE_NAME, SITE_URL } from "../components/Seo";
+import Seo from "../components/Seo";
+import { datosServicio } from "../components/datosServicio";
 import BotonEnlace from "../components/BotonEnlace";
 import Etapas from "../components/Etapas";
 import Llamada from "../components/Llamada";
@@ -54,18 +55,10 @@ const NO = [
 const Sistemas = () => (
   <div className="bg-ink-0">
     <Seo
-      title="Sistemas a la medida para tu negocio | CodeMaster"
+      title="Sistemas a la medida en Los Mochis, Sinaloa | CodeMaster"
       description={DESCRIPCION}
       path={PATH}
-      jsonLd={{
-        "@context": "https://schema.org",
-        "@type": "Service",
-        name: "Sistemas a la medida",
-        description: DESCRIPCION,
-        provider: { "@type": "ProfessionalService", name: SITE_NAME, url: `${SITE_URL}/` },
-        areaServed: "MX",
-        url: `${SITE_URL}${PATH}`,
-      }}
+      jsonLd={datosServicio({ nombre: "Sistemas a la medida", descripcion: DESCRIPCION, path: PATH })}
     />
 
     <section className="contenedor portadilla grid items-center gap-[clamp(40px,6vw,72px)] lg:grid-cols-2">
@@ -74,8 +67,8 @@ const Sistemas = () => (
           Un sistema que sigue <span className="text-brand">tu forma de trabajar</span>
         </Titulo>
         <p data-efecto="sube" data-inmediato="" style={{ "--i": 4 }} className="entrada mt-7 max-w-[32em] text-fg-muted">
-          Lo que hoy vive en libretas, Excel y mensajes, en un solo lugar y con los pasos que tu
-          negocio ya tiene.
+          Hacemos sistemas a la medida para negocios de Los Mochis y todo Sinaloa. Lo que hoy vive
+          en libretas, Excel y mensajes, en un solo lugar y con los pasos que ya tienes.
         </p>
         <div data-efecto="sube" data-inmediato="" style={{ "--i": 6 }} className="mt-9 flex flex-wrap gap-3.5">
           <BotonEnlace href={WHATSAPP_URL}>Cuéntanos tu caso</BotonEnlace>

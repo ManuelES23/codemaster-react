@@ -7,12 +7,12 @@ const PREGUNTAS = [
   ["¿Cuánto cuesta y cuánto tarda?", "Depende de cuántos procesos incluya. Te damos alcance, tiempo y costo por escrito antes de empezar."],
 ];
 
-const Preguntas = () => (
+const Preguntas = ({ titulo = "Lo que casi todos preguntan", preguntas = PREGUNTAS }) => (
   <section id="preguntas" className="corte bg-claro text-ink-0">
     <div className="contenedor seccion grid gap-x-18 gap-y-10 lg:grid-cols-2">
-      <Titulo className="titulo-seccion text-balance">Lo que casi todos preguntan</Titulo>
+      <Titulo className="titulo-seccion text-balance">{titulo}</Titulo>
       <div className="grid content-start gap-3.5">
-        {PREGUNTAS.map(([pregunta, respuesta], indice) => (
+        {preguntas.map(([pregunta, respuesta], indice) => (
           <details key={pregunta} open={indice === 0} data-efecto="sube" style={{ "--i": indice }} className="group rounded-card bg-white px-6.5 py-5.5">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-5 text-[19px] leading-snug font-bold [&::-webkit-details-marker]:hidden">
               {pregunta}
