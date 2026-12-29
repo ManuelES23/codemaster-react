@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { servicios, getServicioBySlug } from "./servicios";
+import { detalles } from "./detalles";
 import { casos, productosPropios, proyectos } from "./proyectos";
 
 describe("servicios", () => {
@@ -20,7 +21,16 @@ describe("servicios", () => {
       expect(servicio.resumen).toBeTruthy();
       expect(servicio.descripcion).toBeTruthy();
       expect(servicio.icono).toBeTruthy();
-      expect(servicio.features.length).toBeGreaterThan(0);
+    });
+  });
+
+  it("tiene contenido completo para cada servicio sin página propia", () => {
+    expect(Object.keys(detalles).sort()).toEqual(servicios.filter((s) => !s.principal).map((s) => s.slug).sort());
+    Object.values(detalles).forEach((d) => {
+      expect(d.senales.puntos.length).toBeGreaterThanOrEqual(3);
+      expect(d.incluye.length).toBeGreaterThanOrEqual(4);
+      expect(d.pasos.length).toBeGreaterThanOrEqual(4);
+      expect(d.preguntas.length).toBeGreaterThanOrEqual(4);
     });
   });
 

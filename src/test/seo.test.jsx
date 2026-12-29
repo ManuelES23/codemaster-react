@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { detalles } from "../data/detalles";
 import { render, rutas } from "../entry-server";
 
 const texto = (html) => {
@@ -46,6 +47,14 @@ describe("página de Páginas web", () => {
 
   it("conserva los datos de servicio y la ruta de navegación", () => {
     expect(JSON.parse(seo.jsonLd)["@graph"].map((x) => x["@type"])).toEqual(["Service", "BreadcrumbList"]);
+  });
+});
+
+describe("páginas de los demás servicios", () => {
+  it.each(Object.keys(detalles))("%s tiene contenido propio, sin precios ni plazos inventados", (slug) => {
+    const contenido = texto(render(`/servicios/${slug}`).html);
+    expect(contenido.split(" ").length).toBeGreaterThan(300);
+    expect(contenido).not.toMatch(/\$\s?\d|\d+ (días|semanas)|garantizad/i);
   });
 });
 
