@@ -451,7 +451,7 @@ const Terminos = () => {
                   Email:{" "}
                   <a
                     href='mailto:manuel@codemaster.com.mx'
-                    className='text-brand hover:text-brand-hover'
+                    className='text-brand underline hover:text-fg'
                   >
                     manuel@codemaster.com.mx
                   </a>
@@ -460,7 +460,7 @@ const Terminos = () => {
                   Teléfono:{" "}
                   <a
                     href='tel:+526682361072'
-                    className='text-brand hover:text-brand-hover'
+                    className='text-brand underline hover:text-fg'
                   >
                     +52 668 236 1072
                   </a>
@@ -470,7 +470,7 @@ const Terminos = () => {
                   Sitio web:{" "}
                   <a
                     href='https://codemaster.com.mx'
-                    className='text-brand hover:text-brand-hover'
+                    className='text-brand underline hover:text-fg'
                   >
                     codemaster.com.mx
                   </a>

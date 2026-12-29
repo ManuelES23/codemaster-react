@@ -8,6 +8,16 @@ const CAMPO =
 
 const TEMAS = ["Un sistema a la medida", "Marketing digital", "Otro servicio", "Todavía no sé"];
 
+// De 10 a 15 dígitos, con espacios, guiones, paréntesis o lada si los hay. Los
+// paréntesis van escapados porque el navegador lo exige en `pattern`.
+const DIEZ_DIGITOS = "[+]?(?:[ \\(\\).\\-]*[0-9]){10,15}[ \\(\\).\\-]*";
+
+const avisarTelefono = ({ currentTarget: campo }) => {
+  if (campo.validity.patternMismatch) {
+    campo.setCustomValidity("Escribe tu número completo, con 10 dígitos. Por ejemplo: 668 123 4567");
+  }
+};
+
 // Se envía al formulario "contacto" de Netlify, que se registra en
 // public/contact-form.html. Aquí no lleva data-netlify a propósito: Netlify
 // detectaría otro formulario con el mismo nombre y campos distintos. Un campo
@@ -71,7 +81,16 @@ const FormularioContacto = ({ conTema = false }) => {
       </label>
       <label className="grid gap-2 font-semibold">
         Tu WhatsApp
-        <input type="tel" name="telefono" autoComplete="tel" required className={CAMPO} />
+        <input
+          type="tel"
+          name="telefono"
+          autoComplete="tel"
+          required
+          pattern={DIEZ_DIGITOS}
+          onInvalid={avisarTelefono}
+          onInput={(evento) => evento.currentTarget.setCustomValidity("")}
+          className={CAMPO}
+        />
       </label>
       {conTema && (
         <label className="grid gap-2 font-semibold">

@@ -28,6 +28,8 @@ const TeSuena = () => (
         <Disco className="absolute top-[56%] left-1/2 w-[min(92%,480px)] -translate-x-1/2 -translate-y-1/2" />
         <img
           src="/img/inicio/torre-libretas.webp"
+        srcSet="/img/inicio/torre-libretas-m.webp 290w, /img/inicio/torre-libretas.webp 433w"
+        sizes="(min-width: 913px) 18vw, 165px"
           alt="Torre de libretas, papeles y notas con una computadora encima"
           width="433"
           height="1108"

@@ -24,6 +24,8 @@ const Hero = () => (
       <Disco inmediato className="absolute -bottom-[12%] left-1/2 w-[min(100%,560px)] -translate-x-1/2" />
       <img
         src="/img/inicio/dueno-negocio.webp"
+        srcSet="/img/inicio/dueno-negocio-m.webp 520w, /img/inicio/dueno-negocio.webp 743w"
+        sizes="(min-width: 870px) 30vw, 260px"
         alt="Dueño de negocio con mandil, pensativo"
         width="743"
         height="1145"

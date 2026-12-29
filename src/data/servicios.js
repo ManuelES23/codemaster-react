@@ -36,6 +36,7 @@ export const servicios = [
   },
   {
     slug: "apps-moviles",
+    seo: "Aplicaciones para iOS y Android hechas para tu negocio, conectadas a tus sistemas y con soporte continuo. CodeMaster, en Los Mochis, Sinaloa.",
     numero: "04",
     titulo: "Aplicaciones móviles",
     resumen: "Apps para iOS y Android que conectan con tus clientes.",
@@ -46,6 +47,7 @@ export const servicios = [
   },
   {
     slug: "diseno-grafico",
+    seo: "Logotipo, identidad y material impreso o para redes, para que tu negocio se reconozca en todos lados. Diseño gráfico en Los Mochis, Sinaloa.",
     numero: "05",
     titulo: "Diseño gráfico",
     resumen: "Identidad y material que hacen reconocible tu marca.",
@@ -55,6 +57,7 @@ export const servicios = [
   },
   {
     slug: "consultoria-it",
+    seo: "Revisamos tus equipos, programas y seguridad, y te damos un plan de qué arreglar primero antes de comprar más. Consultoría en Los Mochis, Sinaloa.",
     numero: "06",
     titulo: "Consultoría IT",
     resumen: "Asesoría para ordenar tu infraestructura tecnológica.",
@@ -65,6 +68,7 @@ export const servicios = [
   },
   {
     slug: "hosting-cloud",
+    seo: "Hosting web, servidores en la nube, respaldos y cambio desde tu proveedor actual, para que tu página o tu sistema esté siempre disponible.",
     numero: "07",
     titulo: "Hosting y cloud",
     resumen: "Infraestructura confiable para que nada se caiga.",
@@ -74,6 +78,7 @@ export const servicios = [
   },
   {
     slug: "licencias-microsoft",
+    seo: "Licencias oficiales de Microsoft 365, Windows y Azure para empresas y particulares, con ayuda para instalarlas. CodeMaster, en Los Mochis.",
     numero: "08",
     titulo: "Licencias Microsoft",
     resumen: "Licencias oficiales para empresas y particulares.",

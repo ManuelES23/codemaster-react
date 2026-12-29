@@ -12,7 +12,7 @@ const Llamada = ({ titulo, texto, accion = "Platiquemos por WhatsApp", to }) => 
         <BotonEnlace {...(to ? { to } : { href: WHATSAPP_URL })} tono="oscuro">
           {accion}
         </BotonEnlace>
-        {texto && <p className="max-w-[28em] font-semibold">{texto}</p>}
+        {texto && <p className="texto-marca max-w-[28em]">{texto}</p>}
       </div>
     </div>
   </section>

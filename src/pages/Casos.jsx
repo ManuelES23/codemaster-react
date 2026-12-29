@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import Seo from "../components/Seo";
 import BotonEnlace from "../components/BotonEnlace";
 import Llamada from "../components/Llamada";
-import { casos, productosPropios } from "../data/proyectos";
+import { captura, casos, productosPropios } from "../data/proyectos";
 import Titulo from "../motion/Titulo";
 
 const Casos = () => (
@@ -28,7 +28,8 @@ const Casos = () => (
             <div className="grid place-items-center bg-[#dcdce0] p-5 sm:p-8">
               <div data-efecto="cortina" className="w-full rounded-2xl">
                 <img
-                  src={imagen}
+                  {...captura(imagen)}
+                  sizes="(min-width: 1024px) 560px, 90vw"
                   alt={`Captura del sitio de ${caso.nombre}`}
                   className="aspect-[16/9] w-full object-cover object-top"
                 />
@@ -58,7 +59,8 @@ const Casos = () => (
         {productosPropios.map(({ slug, titulo, imagen, resumen, estado }, indice) => (
           <article key={slug} data-efecto="carta" style={{ "--i": indice, "--lado": indice ? 1 : -1 }} className="elevable overflow-hidden rounded-[28px] bg-card">
             <img
-              src={imagen}
+              {...captura(imagen)}
+              sizes="(min-width: 1024px) 560px, 90vw"
               alt={`Captura de ${titulo}`}
               loading="lazy"
               className="aspect-[16/9] w-full bg-white object-cover object-top"

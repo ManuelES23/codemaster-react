@@ -29,7 +29,7 @@ const Privacidad = () => {
             <div className='inline-flex items-center gap-2 bg-brand/10 border border-brand/30 rounded-full px-4 py-2 mb-6'>
               <Shield className='w-5 h-5 text-brand' />
               <span className='text-sm font-medium text-brand'>
-                Última actualización: 18 de diciembre de 2025
+                Última actualización: 28 de diciembre de 2026
               </span>
             </div>
             <h1 className='font-display text-4xl font-bold tracking-[-0.02em] md:text-5xl mb-6 text-fg'>
@@ -63,18 +63,14 @@ const Privacidad = () => {
                   <p>En CodeMaster recopilamos la siguiente información:</p>
                   <ul className='list-disc list-inside space-y-2 ml-4'>
                     <li>
-                      <strong>Información de contacto:</strong> Nombre, correo
-                      electrónico, número de teléfono y empresa cuando nos
-                      contactas a través de nuestros formularios.
+                      <strong>Información de contacto:</strong> Nombre, número de WhatsApp,
+                      el tema que elijas y lo que nos escribas en el formulario
+                      de contacto.
                     </li>
                     <li>
                       <strong>Información técnica:</strong> Dirección IP, tipo
-                      de navegador, sistema operativo, páginas visitadas y
-                      tiempo de navegación.
-                    </li>
-                    <li>
-                      <strong>Cookies:</strong> Utilizamos cookies para mejorar
-                      tu experiencia en nuestro sitio web.
+                      de navegador y páginas solicitadas, que registra el
+                      servidor donde está alojado el sitio.
                     </li>
                     <li>
                       <strong>Información de proyectos:</strong> Detalles sobre
@@ -113,10 +109,6 @@ const Privacidad = () => {
                     <li>Mejorar nuestros servicios y experiencia de usuario</li>
                     <li>Enviar comunicaciones relacionadas con tu proyecto</li>
                     <li>Cumplir con obligaciones legales y fiscales</li>
-                    <li>
-                      Analizar el uso de nuestro sitio web para optimizar su
-                      rendimiento
-                    </li>
                   </ul>
                 </div>
               </div>
@@ -182,7 +174,8 @@ const Privacidad = () => {
                 <li>
                   <strong>Proveedores de servicios:</strong> Compartimos
                   información con proveedores que nos ayudan a operar nuestro
-                  negocio (hosting, procesamiento de pagos, análisis).
+                  negocio. Netlify aloja este sitio y recibe lo que envías en
+                  el formulario.
                 </li>
                 <li>
                   <strong>Requisitos legales:</strong> Podemos divulgar
@@ -243,7 +236,7 @@ const Privacidad = () => {
                 Para ejercer estos derechos, contáctanos en:{" "}
                 <a
                   href='mailto:manuel@codemaster.com.mx'
-                  className='text-brand hover:text-brand-hover'
+                  className='text-brand underline hover:text-fg'
                 >
                   manuel@codemaster.com.mx
                 </a>
@@ -263,11 +256,10 @@ const Privacidad = () => {
             </h2>
             <div className='space-y-4 text-fg-muted leading-relaxed'>
               <p>
-                Utilizamos cookies y tecnologías similares para mejorar tu
-                experiencia. Para más información, consulta nuestra{" "}
+                Este sitio no usa cookies. Lo explicamos en nuestra{" "}
                 <Link
                   to='/cookies'
-                  className='text-brand hover:text-brand-hover'
+                  className='text-brand underline hover:text-fg'
                 >
                   Política de cookies
                 </Link>
@@ -363,7 +355,7 @@ const Privacidad = () => {
                   Email:{" "}
                   <a
                     href='mailto:manuel@codemaster.com.mx'
-                    className='text-brand hover:text-brand-hover'
+                    className='text-brand underline hover:text-fg'
                   >
                     manuel@codemaster.com.mx
                   </a>
@@ -372,7 +364,7 @@ const Privacidad = () => {
                   Teléfono:{" "}
                   <a
                     href='tel:+526682361072'
-                    className='text-brand hover:text-brand-hover'
+                    className='text-brand underline hover:text-fg'
                   >
                     +52 668 236 1072
                   </a>

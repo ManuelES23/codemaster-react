@@ -17,7 +17,11 @@
   --color-brand: #ff4f00;
   --color-brand-hover: #e04500;
   --color-brand-ink: #2a1509;
-  /* Texto sobre naranja: blanco, por decisión del dueño. */
+  /* Texto sobre naranja: blanco, por decisión del dueño. El naranja del logo
+     da 3.3 de contraste: alcanza para texto grande, no para chico. Por eso los
+     fondos grandes usan --color-brand con .texto-marca, y los botones y
+     etiquetas usan este, un poco más oscuro (4.7). */
+  --color-marca-texto: #d14100;
   --color-sobre-marca: #ffffff;
   --color-claro: #f2f2f2;
 
@@ -90,6 +94,13 @@ html {
     font-size: clamp(18px, 1.5vw, 21px);
   }
 
+  /* Texto corrido sobre el naranja del logo: no bajar de 19px en negrita. */
+  .texto-marca {
+    font-size: clamp(20px, 1.6vw, 22px);
+    line-height: 1.4;
+    font-weight: 700;
+  }
+
   .tarjeta {
     border-radius: var(--radius-panel);
     padding: clamp(28px, 3.4vw, 44px);
@@ -145,8 +156,15 @@ html {
   background: var(--color-brand-hover);
 }
 
+/* El anillo de foco cambia con el fondo para que siempre se distinga. */
+.bg-ink-0, .bg-card, .bg-card-hover { --foco: var(--color-brand); }
+.bg-claro, .bg-white { --foco: var(--color-ink-0); }
+.bg-marca-texto, .bg-brand { --foco: #fff; }
+/* El anillo de un botón se dibuja por fuera: manda el fondo que lo rodea. */
+.boton, button[class] { --foco: inherit; }
+
 :focus-visible {
-  outline: 2px solid var(--color-brand);
+  outline: 3px solid var(--foco, var(--color-brand));
   outline-offset: 2px;
 }
 

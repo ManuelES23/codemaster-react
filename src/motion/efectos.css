@@ -81,11 +81,11 @@
 }
 
 .boton-marca { --relleno: #fff; --tinta: var(--color-ink-0); }
-.boton-claro { --relleno: var(--color-brand); --tinta: #fff; }
-.boton-oscuro { --relleno: var(--color-brand); --tinta: #fff; }
+.boton-claro { --relleno: var(--color-marca-texto); --tinta: #fff; }
+.boton-oscuro { --relleno: var(--color-marca-texto); --tinta: #fff; }
 .bg-claro .boton-marca { --relleno: var(--color-ink-0); --tinta: #fff; }
 .bg-brand .boton-oscuro { --relleno: #fff; --tinta: var(--color-ink-0); }
-.bg-brand .bg-white .boton-oscuro { --relleno: var(--color-brand); --tinta: #fff; }
+.bg-brand .bg-white .boton-oscuro { --relleno: var(--color-marca-texto); --tinta: #fff; }
 
 .boton:active {
   scale: 0.97;
