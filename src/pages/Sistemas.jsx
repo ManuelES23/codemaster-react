@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import Seo from "../components/Seo";
 import { datosServicio } from "../components/datosServicio";
 import BotonEnlace from "../components/BotonEnlace";
@@ -166,6 +167,13 @@ const Sistemas = () => (
             <ul className="lista mt-5">{NO.map((t) => <li key={t}>{t}</li>)}</ul>
           </div>
         </div>
+        <p className="mt-9 font-medium">
+          ¿Te preocupa el precio? Lee{" "}
+          <Link to="/aprende/cuanto-cuesta-un-sistema" className="font-semibold underline underline-offset-4 hover:no-underline">
+            cuánto cuesta un sistema a la medida
+          </Link>
+          : qué lo sube, qué lo baja y qué preguntar.
+        </p>
       </div>
     </section>
 

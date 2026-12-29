@@ -15,6 +15,7 @@ export const rutas = [
   ...casos.map((proyecto) => `/casos/${proyecto.slug}`),
   "/aprende",
   "/aprende/que-es-la-nube",
+  "/aprende/cuanto-cuesta-un-sistema",
   "/nosotros",
   "/contacto",
   "/privacidad",
