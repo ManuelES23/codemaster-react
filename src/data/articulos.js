@@ -8,6 +8,14 @@ export const TEMAS = [
 
 export const articulos = [
   {
+    id: "costo-sistema",
+    tema: "negocio",
+    titulo: "¿Cuánto cuesta un sistema a la medida?",
+    resumen:
+      "Qué sube el costo, qué lo baja y qué preguntar antes de aceptar una cotización.",
+    to: "/aprende/cuanto-cuesta-un-sistema",
+  },
+  {
     id: "nube",
     tema: "software",
     titulo: "¿Qué es la nube?",

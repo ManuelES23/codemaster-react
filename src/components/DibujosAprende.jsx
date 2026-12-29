@@ -13,6 +13,24 @@ export const Nube = () => (
   </svg>
 );
 
+// Tres pilas: con cada pieza que se agrega, crece el sistema (y su costo).
+export const Bloques = () => (
+  <svg aria-hidden="true" viewBox="0 0 400 260" className="h-auto w-full">
+    <g fill="#fff">
+      <rect x="54" y="172" width="88" height="52" rx="12" />
+      <rect x="156" y="172" width="88" height="52" rx="12" />
+      <rect x="258" y="172" width="88" height="52" rx="12" />
+      <rect x="258" y="56" width="88" height="52" rx="12" />
+    </g>
+    <g className="fill-ink-0">
+      <rect x="156" y="114" width="88" height="52" rx="12" />
+      <rect x="258" y="114" width="88" height="52" rx="12" />
+    </g>
+    <path d="M76 198h44M178 198h44M280 198h44M280 82h44" className="stroke-ink-0" strokeWidth="8" strokeLinecap="round" />
+    <path d="M178 140h44M280 140h44" stroke="#fff" strokeWidth="8" strokeLinecap="round" />
+  </svg>
+);
+
 const Reloj = () => (
   <svg aria-hidden="true" viewBox="0 0 400 260" className="h-auto w-full">
     <circle cx="200" cy="130" r="98" className="fill-ink-0" />
@@ -44,6 +62,7 @@ const Robot = () => (
 );
 
 export const DIBUJOS = {
+  "costo-sistema": { Dibujo: Bloques, fondo: "bg-[#b9b9c0]" },
   nube: { Dibujo: Nube, fondo: "bg-brand" },
   "ia-inventa": { Dibujo: Robot, fondo: "bg-ink-0" },
   "costo-desorden": { Dibujo: Reloj, fondo: "bg-[#dcdce0]" },
