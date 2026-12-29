@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import Articulo, { Apartado } from "../components/Articulo";
+import Articulo, { Apartado, Lista } from "../components/Articulo";
 import { Bloques } from "../components/DibujosAprende";
 
 const FACTORES = [
@@ -33,16 +33,6 @@ const COMPARAR = [
   ["Si dejamos de trabajar juntos, ¿con qué me quedo?", "Tu información debe poder salir completa. Pregunta también por el código, y que quede por escrito."],
 ];
 
-const Lista = ({ puntos }) => (
-  <ul className="lista mt-5">
-    {puntos.map(([punto, detalle]) => (
-      <li key={punto}>
-        <strong className="font-bold">{punto}</strong> {detalle}
-      </li>
-    ))}
-  </ul>
-);
-
 const enlace = "font-semibold underline underline-offset-4 hover:no-underline";
 
 const CuantoCuestaUnSistema = () => (
@@ -55,7 +45,7 @@ const CuantoCuestaUnSistema = () => (
     path="/aprende/cuanto-cuesta-un-sistema"
     fecha="2026-12-29"
     dibujo={<Bloques />}
-    seguir={["cuatro-dudas", "nube"]}
+    seguir={["excel-o-sistema", "cuatro-dudas"]}
     cierre={{
       titulo: "¿Quieres saber cuánto costaría el tuyo?",
       texto: "Cuéntanos qué problema quieres resolver primero. Te damos alcance, tiempo y costo por escrito.",

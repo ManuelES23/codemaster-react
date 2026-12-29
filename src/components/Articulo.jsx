@@ -35,6 +35,16 @@ export const Apartado = ({ titulo, children }) => (
   </>
 );
 
+export const Lista = ({ puntos }) => (
+  <ul className="lista mt-5">
+    {puntos.map(([punto, detalle]) => (
+      <li key={punto}>
+        <strong className="font-bold">{punto}</strong> {detalle}
+      </li>
+    ))}
+  </ul>
+);
+
 // Armazón de los artículos de Aprende. `encabezado` es el título con su parte
 // en naranja; `seguir`, los ids de los artículos que se recomiendan al final.
 const Articulo = ({ titulo, tituloSeo, encabezado, bajada, descripcion, path, fecha, dibujo, seguir, cierre, children }) => (

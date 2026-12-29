@@ -31,6 +31,20 @@ export const Bloques = () => (
   </svg>
 );
 
+// Una hoja de cálculo con una celda que ya no cabe en su lugar.
+export const Hoja = () => (
+  <svg aria-hidden="true" viewBox="0 0 400 260" className="h-auto w-full">
+    <rect x="70" y="30" width="260" height="200" rx="20" fill="#fff" />
+    <path d="M70 50a20 20 0 0 1 20-20h220a20 20 0 0 1 20 20v26H70z" className="fill-ink-0" />
+    <path d="M70 127h260M70 178h260M157 76v154M243 76v154" stroke="#b9b9c0" strokeWidth="5" />
+    <path d="M94 102h38M94 153h38M94 204h38M182 102h36M182 204h36M268 102h36" className="stroke-ink-0" strokeWidth="8" strokeLinecap="round" />
+    <g transform="rotate(8 262 164)">
+      <rect x="204" y="132" width="124" height="66" rx="14" className="fill-ink-0" />
+      <path d="M228 165h76" stroke="#fff" strokeWidth="9" strokeLinecap="round" />
+    </g>
+  </svg>
+);
+
 const Reloj = () => (
   <svg aria-hidden="true" viewBox="0 0 400 260" className="h-auto w-full">
     <circle cx="200" cy="130" r="98" className="fill-ink-0" />
@@ -63,6 +77,7 @@ const Robot = () => (
 
 export const DIBUJOS = {
   "costo-sistema": { Dibujo: Bloques, fondo: "bg-[#b9b9c0]" },
+  "excel-o-sistema": { Dibujo: Hoja, fondo: "bg-brand" },
   nube: { Dibujo: Nube, fondo: "bg-brand" },
   "ia-inventa": { Dibujo: Robot, fondo: "bg-ink-0" },
   "costo-desorden": { Dibujo: Reloj, fondo: "bg-[#dcdce0]" },

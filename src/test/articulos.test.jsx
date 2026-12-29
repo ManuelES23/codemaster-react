@@ -23,6 +23,24 @@ describe("artículos de Aprende", () => {
   });
 });
 
+describe("¿Excel o un sistema?", () => {
+  const EXCEL = "/aprende/excel-o-un-sistema";
+
+  it("dice cuándo basta Excel y cuándo no, sin precios ni plazos", () => {
+    const contenido = texto(EXCEL);
+    expect(contenido.split(" ").length).toBeGreaterThan(600);
+    ["Excel te basta si", "En Excel", "En un sistema", "respaldo"].forEach((t) => expect(contenido).toContain(t));
+    expect(contenido).not.toMatch(/\$|\d+ ?(mil|pesos|días|semanas|meses|%)|garantizad/i);
+  });
+
+  it("enlaza al costo y a Sistemas a la medida, y ambas páginas lo enlazan", () => {
+    [RUTA, "/servicios/sistemas-medida"].forEach((ruta) => {
+      expect(documento(EXCEL).querySelector(`article a[href="${ruta}"]`)).not.toBeNull();
+      expect(documento(ruta).querySelector(`a[href="${EXCEL}"]`)).not.toBeNull();
+    });
+  });
+});
+
 describe("¿Cuánto cuesta un sistema a la medida?", () => {
   it("explica qué mueve el costo, sin precios ni plazos", () => {
     const contenido = texto(RUTA);

@@ -16,6 +16,14 @@ export const articulos = [
     to: "/aprende/cuanto-cuesta-un-sistema",
   },
   {
+    id: "excel-o-sistema",
+    tema: "negocio",
+    titulo: "¿Excel o un sistema?",
+    resumen:
+      "Cuándo te basta con tu hoja de cálculo, cómo saber que ya te quedó chica y qué hacer antes de cambiar.",
+    to: "/aprende/excel-o-un-sistema",
+  },
+  {
     id: "nube",
     tema: "software",
     titulo: "¿Qué es la nube?",

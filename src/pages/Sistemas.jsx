@@ -172,7 +172,11 @@ const Sistemas = () => (
           <Link to="/aprende/cuanto-cuesta-un-sistema" className="font-semibold underline underline-offset-4 hover:no-underline">
             cuánto cuesta un sistema a la medida
           </Link>
-          : qué lo sube, qué lo baja y qué preguntar.
+          : qué lo sube, qué lo baja y qué preguntar. Y si todo lo llevas en hojas de cálculo,{" "}
+          <Link to="/aprende/excel-o-un-sistema" className="font-semibold underline underline-offset-4 hover:no-underline">
+            revisa si ya te quedaron chicas
+          </Link>
+          .
         </p>
       </div>
     </section>
