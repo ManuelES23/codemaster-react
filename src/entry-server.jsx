@@ -16,6 +16,7 @@ export const rutas = [
   "/aprende",
   "/aprende/que-es-la-nube",
   "/aprende/cuanto-cuesta-un-sistema",
+  "/aprende/excel-o-un-sistema",
   "/nosotros",
   "/contacto",
   "/privacidad",
