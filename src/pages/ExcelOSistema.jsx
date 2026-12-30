@@ -44,7 +44,7 @@ const ExcelOSistema = () => (
     path="/aprende/excel-o-un-sistema"
     fecha="2026-12-29"
     dibujo={<Hoja />}
-    seguir={["costo-sistema", "nube"]}
+    seguir={["costo-sistema", "costo-desorden"]}
     cierre={{
       titulo: "¿Cuál es el archivo que nadie se atreve a tocar?",
       texto: "Cuéntanos para qué lo usas y te decimos si conviene ordenarlo o cambiarlo.",

@@ -45,8 +45,9 @@ export const Hoja = () => (
   </svg>
 );
 
-const Reloj = () => (
+export const Reloj = () => (
   <svg aria-hidden="true" viewBox="0 0 400 260" className="h-auto w-full">
+    <circle cx="200" cy="130" r="110" fill="#fff" />
     <circle cx="200" cy="130" r="98" className="fill-ink-0" />
     <path d="M200 130V32a98 98 0 0 1 0 196z" className="fill-brand" />
     <path d="M200 130V62M200 130v62" stroke="#fff" strokeWidth="12" strokeLinecap="round" />
