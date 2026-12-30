@@ -1,8 +1,5 @@
-import { Cookie } from "lucide-react";
-import Seo from "../components/Seo";
+import PaginaLegal, { Clausula, enlaceLegal } from "../components/PaginaLegal";
 import { EMAIL, TELEFONO } from "../data/contacto";
-
-const enlace = "text-brand underline hover:text-fg";
 
 // Si algún día se agrega analítica, publicidad u otro servicio que guarde
 // datos en el navegador, esta página y la de privacidad tienen que decirlo.
@@ -24,7 +21,7 @@ const APARTADOS = [
         href="https://www.whatsapp.com/legal/privacy-policy"
         target="_blank"
         rel="noopener noreferrer"
-        className={enlace}
+        className={enlaceLegal}
       >
         política de privacidad de WhatsApp
       </a>
@@ -39,11 +36,11 @@ const APARTADOS = [
     "5. Contacto",
     <>
       ¿Tienes dudas? Escríbenos a{" "}
-      <a href={`mailto:${EMAIL}`} className={enlace}>
+      <a href={`mailto:${EMAIL}`} className={enlaceLegal}>
         {EMAIL}
       </a>{" "}
       o llámanos al{" "}
-      <a href={`tel:${TELEFONO.replaceAll(" ", "")}`} className={enlace}>
+      <a href={`tel:${TELEFONO.replaceAll(" ", "")}`} className={enlaceLegal}>
         {TELEFONO}
       </a>
       .
@@ -52,29 +49,20 @@ const APARTADOS = [
 ];
 
 const Cookies = () => (
-  <div className="min-h-screen bg-ink-0 text-fg">
-    <Seo
-      title="Política de Cookies | CodeMaster"
-      description="El sitio de CodeMaster no usa cookies ni herramientas de seguimiento. Aquí te explicamos qué significa y qué pasa cuando sales a WhatsApp."
-      path="/cookies"
-    />
-    <section className="bg-linear-to-b from-brand/20 to-transparent px-4 pt-28 pb-14 text-center sm:px-6 md:pt-36 md:pb-20">
-      <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand/30 px-4 py-2 text-sm font-medium">
-        <Cookie className="h-5 w-5 text-brand" aria-hidden="true" />
-        Última actualización: 28 de diciembre de 2026
-      </p>
-      <h1 className="mb-6 text-4xl font-bold tracking-[-0.02em] md:text-5xl">Política de cookies</h1>
-      <p className="mx-auto max-w-3xl text-xl text-fg-muted">Este sitio no usa cookies.</p>
-    </section>
-    <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
-      {APARTADOS.map(([titulo, texto]) => (
-        <section key={titulo} className="mb-8 rounded-card border border-card-border bg-card p-8">
-          <h2 className="mb-4 text-2xl font-medium">{titulo}</h2>
-          <p className="leading-relaxed text-fg-muted">{texto}</p>
-        </section>
-      ))}
-    </div>
-  </div>
+  <PaginaLegal
+    tituloSeo="Política de Cookies | CodeMaster"
+    descripcion="El sitio de CodeMaster no usa cookies ni herramientas de seguimiento. Aquí te explicamos qué significa y qué pasa cuando sales a WhatsApp."
+    path="/cookies"
+    encabezado={<>Política de <span className="text-brand">cookies</span></>}
+    bajada="Este sitio no usa cookies."
+    fecha="28 de diciembre de 2026"
+  >
+    {APARTADOS.map(([titulo, texto]) => (
+      <Clausula key={titulo} titulo={titulo}>
+        <p>{texto}</p>
+      </Clausula>
+    ))}
+  </PaginaLegal>
 );
 
 export default Cookies;

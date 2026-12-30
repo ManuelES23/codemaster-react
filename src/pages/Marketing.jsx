@@ -81,7 +81,8 @@ const Marketing = () => (
 
     <section className="contenedor portadilla grid items-center gap-[clamp(40px,6vw,72px)] lg:grid-cols-2">
       <div className="relative z-10">
-        <Titulo as="h1" inmediato className="titulo-pagina">
+        {/* El margen da lugar a "está buscando" en 1366px; sin él, el título cambia de renglones al llegar Poppins. */}
+        <Titulo as="h1" inmediato className="titulo-pagina -mr-[0.15em]">
           Que te encuentre quien <span className="text-brand">ya te está buscando</span>
         </Titulo>
         <p data-efecto="sube" data-inmediato="" style={{ "--i": 4 }} className="entrada mt-7 max-w-[32em] text-fg-muted">

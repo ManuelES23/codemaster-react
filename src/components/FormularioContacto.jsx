@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import BotonEnlace from "./BotonEnlace";
 import { WHATSAPP_URL } from "../data/contacto";
@@ -24,6 +24,15 @@ const avisarTelefono = ({ currentTarget: campo }) => {
 // nuevo hay que añadirlo también en ese archivo.
 const FormularioContacto = ({ conTema = false }) => {
   const [estado, setEstado] = useState("listo");
+  const destino = useRef(null);
+  const yaEnvio = useRef(false);
+
+  // Al enviar, el formulario se cambia por la confirmación y el foco se
+  // perdería. `destino` es lo que toca atender en cada estado.
+  useEffect(() => {
+    if (estado === "enviando") yaEnvio.current = true;
+    else if (yaEnvio.current) destino.current?.focus();
+  }, [estado]);
 
   const enviar = async (evento) => {
     evento.preventDefault();
@@ -45,7 +54,7 @@ const FormularioContacto = ({ conTema = false }) => {
   if (estado === "enviado") {
     return (
       <div role="status" className="rounded-panel bg-white p-[clamp(28px,4vw,56px)] text-ink-0">
-        <h2 className="subtitulo">Gracias, ya nos llegó</h2>
+        <h2 ref={destino} tabIndex={-1} className="subtitulo outline-none">Gracias, ya nos llegó</h2>
         <p className="mt-3.5 mb-7">
           Te escribimos por WhatsApp al número que nos dejaste. Si te urge, mándanos mensaje tú.
         </p>
@@ -77,7 +86,7 @@ const FormularioContacto = ({ conTema = false }) => {
       </p>
       <label className="grid gap-2 font-semibold">
         Tu nombre
-        <input type="text" name="nombre" autoComplete="name" required className={CAMPO} />
+        <input ref={estado === "listo" ? destino : undefined} type="text" name="nombre" autoComplete="name" required className={CAMPO} />
       </label>
       <label className="grid gap-2 font-semibold">
         Tu WhatsApp
@@ -114,6 +123,7 @@ const FormularioContacto = ({ conTema = false }) => {
         .
       </p>
       <button
+        ref={estado === "error" ? destino : undefined}
         type="submit"
         disabled={estado === "enviando"}
         className="boton boton-oscuro min-h-13 justify-self-start rounded-btn bg-ink-0 px-8 font-bold text-fg disabled:opacity-60"
