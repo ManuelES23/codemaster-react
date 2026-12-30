@@ -32,18 +32,19 @@ export const articulos = [
     to: "/aprende/que-es-la-nube",
   },
   {
-    id: "ia-inventa",
-    tema: "ia",
-    titulo: "¿Por qué la IA a veces inventa?",
-    resumen:
-      "Calcula qué palabra sigue. Si le falta un dato, puede llenar el hueco con algo que suena bien.",
-  },
-  {
     id: "costo-desorden",
     tema: "negocio",
     titulo: "¿Cuánto te cuesta no tener orden?",
     resumen:
       "Buscar cosas 30 minutos al día son 156 horas al año por persona. Haz la cuenta con tu equipo.",
+    to: "/aprende/cuanto-cuesta-el-desorden",
+  },
+  {
+    id: "ia-inventa",
+    tema: "ia",
+    titulo: "¿Por qué la IA a veces inventa?",
+    resumen:
+      "Calcula qué palabra sigue. Si le falta un dato, puede llenar el hueco con algo que suena bien.",
   },
   {
     id: "cuatro-dudas",

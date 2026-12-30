@@ -23,6 +23,7 @@ import Aprende from "./pages/Aprende";
 import QueEsLaNube from "./pages/QueEsLaNube";
 import CuantoCuestaUnSistema from "./pages/CuantoCuestaUnSistema";
 import ExcelOSistema from "./pages/ExcelOSistema";
+import CostoDesorden from "./pages/CostoDesorden";
 import About from "./pages/About";
 import Contacto from "./pages/Contacto";
 import Privacidad from "./pages/Privacidad";
@@ -77,6 +78,7 @@ function AppContent() {
               <Route path="/aprende/que-es-la-nube" element={<QueEsLaNube />} />
               <Route path="/aprende/cuanto-cuesta-un-sistema" element={<CuantoCuestaUnSistema />} />
               <Route path="/aprende/excel-o-un-sistema" element={<ExcelOSistema />} />
+              <Route path="/aprende/cuanto-cuesta-el-desorden" element={<CostoDesorden />} />
               <Route path="/nosotros" element={<About />} />
               <Route path="/contacto" element={<Contacto />} />
               <Route path="/privacidad" element={<Privacidad />} />

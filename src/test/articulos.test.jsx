@@ -23,6 +23,24 @@ describe("artículos de Aprende", () => {
   });
 });
 
+describe("¿Cuánto te cuesta no tener orden?", () => {
+  const ORDEN = "/aprende/cuanto-cuesta-el-desorden";
+
+  it("trae la calculadora ya resuelta y explica la cuenta, sin precios", () => {
+    const contenido = texto(ORDEN);
+    expect(contenido.split(" ").length).toBeGreaterThan(500);
+    ["780", "horas al año", "52 semanas"].forEach((t) => expect(contenido).toContain(t));
+    expect(contenido).not.toMatch(/\$|garantizad/i);
+  });
+
+  it("enlaza a los otros artículos, y el de Excel lo recomienda", () => {
+    ["/aprende/excel-o-un-sistema", RUTA, "/servicios/sistemas-medida"].forEach((ruta) =>
+      expect(documento(ORDEN).querySelector(`article a[href="${ruta}"]`)).not.toBeNull()
+    );
+    expect(documento("/aprende/excel-o-un-sistema").querySelector(`a[href="${ORDEN}"]`)).not.toBeNull();
+  });
+});
+
 describe("¿Excel o un sistema?", () => {
   const EXCEL = "/aprende/excel-o-un-sistema";
 
