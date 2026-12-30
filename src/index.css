@@ -1,6 +1,48 @@
 @import "tailwindcss";
 @import "./motion/efectos.css";
 
+/* Arial estirada al ancho de Poppins: se ve mientras Poppins llega, para que
+   los renglones no cambien de lugar. Los porcentajes salen de medir las dos. */
+@font-face {
+  font-family: "Poppins Reserva";
+  font-weight: 400;
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+  size-adjust: 112.2%;
+  ascent-override: 93.6%;
+  descent-override: 31.2%;
+  line-gap-override: 8.9%;
+}
+
+@font-face {
+  font-family: "Poppins Reserva";
+  font-weight: 500;
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+  size-adjust: 113.2%;
+  ascent-override: 92.8%;
+  descent-override: 30.9%;
+  line-gap-override: 8.8%;
+}
+
+@font-face {
+  font-family: "Poppins Reserva";
+  font-weight: 600;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
+  size-adjust: 106.3%;
+  ascent-override: 98.8%;
+  descent-override: 32.9%;
+  line-gap-override: 9.4%;
+}
+
+@font-face {
+  font-family: "Poppins Reserva";
+  font-weight: 700;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
+  size-adjust: 107.7%;
+  ascent-override: 97.5%;
+  descent-override: 32.5%;
+  line-gap-override: 9.3%;
+}
+
 @theme {
   --color-ink-0: #0a0a0c;
   --color-ink-1: #101013;
@@ -31,8 +73,8 @@
   --color-campo: #77777f;
   --color-card-border-hover: #ff4f00;
 
-  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poppins", "Poppins Reserva", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Poppins", "Poppins Reserva", ui-sans-serif, system-ui, sans-serif;
 
   --radius-btn: 9999px;
   --radius-card: 24px;

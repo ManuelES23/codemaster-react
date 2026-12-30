@@ -73,7 +73,16 @@ const Dudas = () => (
 );
 
 export const Robot = ({ loading = "lazy" }) => (
-  <img src="/img/inicio/robot.webp" alt="" width="882" height="862" loading={loading} className="h-auto w-full" />
+  <img
+    src="/img/inicio/robot.webp"
+    srcSet="/img/inicio/robot-m.webp 640w, /img/inicio/robot.webp 883w"
+    sizes="(min-width: 420px) 372px, 80vw"
+    alt=""
+    width="882"
+    height="862"
+    loading={loading}
+    className="h-auto w-full"
+  />
 );
 
 export const DIBUJOS = {

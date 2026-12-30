@@ -8,6 +8,8 @@ const ConIA = () => (
       <Disco className="absolute top-[54%] left-1/2 w-[min(86%,460px)] -translate-x-1/2 -translate-y-1/2" />
       <img
         src="/img/inicio/robot.webp"
+        srcSet="/img/inicio/robot-m.webp 640w, /img/inicio/robot.webp 883w"
+        sizes="(min-width: 600px) 540px, 90vw"
         alt="Robot de lámina encogiéndose de hombros"
         width="882"
         height="862"
