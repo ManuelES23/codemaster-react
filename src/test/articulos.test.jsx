@@ -23,6 +23,23 @@ describe("artículos de Aprende", () => {
   });
 });
 
+describe("¿Por qué la IA a veces inventa?", () => {
+  const IA = "/aprende/por-que-la-ia-inventa";
+
+  it("explica la causa, qué revisar y qué no pegar, sin prometer de más", () => {
+    const contenido = texto(IA);
+    expect(contenido.split(" ").length).toBeGreaterThan(600);
+    ["qué palabra sigue", "Air Canada", "no lo sé", "contraseñas"].forEach((t) => expect(contenido).toContain(t));
+    expect(contenido).not.toMatch(/\$|garantizad|nunca se equivoca/i);
+  });
+
+  it("cita sus fuentes y se enlaza desde el inicio", () => {
+    const fuentes = [...documento(IA).querySelectorAll('article a[href^="https://"]')];
+    expect(fuentes).toHaveLength(2);
+    expect(documento("/").querySelector(`a[href="${IA}"]`)).not.toBeNull();
+  });
+});
+
 describe("¿Cuánto te cuesta no tener orden?", () => {
   const ORDEN = "/aprende/cuanto-cuesta-el-desorden";
 

@@ -45,6 +45,7 @@ export const articulos = [
     titulo: "¿Por qué la IA a veces inventa?",
     resumen:
       "Calcula qué palabra sigue. Si le falta un dato, puede llenar el hueco con algo que suena bien.",
+    to: "/aprende/por-que-la-ia-inventa",
   },
   {
     id: "cuatro-dudas",

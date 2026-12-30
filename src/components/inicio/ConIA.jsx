@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import Titulo from "../../motion/Titulo";
 import Disco from "../../motion/Disco";
 
@@ -33,6 +34,11 @@ const ConIA = () => (
           <p>Entender el proceso, decidir qué construir, revisar que esté bien y lograr que se use.</p>
         </div>
       </div>
+      <p className="mt-6">
+        <Link to="/aprende/por-que-la-ia-inventa" className="inline-block py-2.5 font-semibold underline underline-offset-4 hover:no-underline">
+          ¿Por qué la IA a veces inventa?
+        </Link>
+      </p>
     </div>
   </section>
 );

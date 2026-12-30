@@ -18,6 +18,7 @@ export const rutas = [
   "/aprende/cuanto-cuesta-un-sistema",
   "/aprende/excel-o-un-sistema",
   "/aprende/cuanto-cuesta-el-desorden",
+  "/aprende/por-que-la-ia-inventa",
   "/nosotros",
   "/contacto",
   "/privacidad",
