@@ -72,8 +72,8 @@ const Dudas = () => (
   </svg>
 );
 
-const Robot = () => (
-  <img src="/img/inicio/robot.webp" alt="" width="882" height="862" loading="lazy" className="h-auto w-full" />
+export const Robot = ({ loading = "lazy" }) => (
+  <img src="/img/inicio/robot.webp" alt="" width="882" height="862" loading={loading} className="h-auto w-full" />
 );
 
 export const DIBUJOS = {

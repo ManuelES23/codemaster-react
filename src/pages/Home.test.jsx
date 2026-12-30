@@ -16,6 +16,7 @@ const RUTAS_VALIDAS = [
   "/servicios",
   "/casos",
   "/casos/alfredo-alvarez",
+  "/aprende/por-que-la-ia-inventa",
   "/nosotros",
   "/contacto",
   "/privacidad",

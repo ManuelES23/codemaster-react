@@ -29,9 +29,10 @@ describe("páginas", () => {
     expect(screen.getByRole("heading", { name: "Página no encontrada" })).toBeInTheDocument();
   });
 
-  it("Aprende filtra por tema y no enlaza lo que aún no está escrito", async () => {
+  it("Aprende filtra por tema y enlaza cada artículo", async () => {
     render(<Aprende />, { wrapper: MemoryRouter });
-    expect(screen.queryByRole("link", { name: /la IA a veces inventa/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /la IA a veces inventa/ })).toBeInTheDocument();
+    expect(screen.queryByText("Próximamente")).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Software" }));
     await waitFor(() => expect(screen.getAllByRole("article")).toHaveLength(1));
     expect(screen.getByRole("link", { name: "¿Qué es la nube?" })).toBeInTheDocument();
