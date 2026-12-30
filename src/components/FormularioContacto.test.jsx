@@ -25,6 +25,7 @@ describe("FormularioContacto", () => {
     expect(Object.fromEntries(datos)).toEqual({
       "form-name": "contacto",
       "bot-field": "",
+      subject: "Nuevo mensaje de Ana desde la página web",
       nombre: "Ana",
       telefono: "6680000000",
       mensaje: "Las notas",
@@ -48,5 +49,12 @@ describe("FormularioContacto", () => {
     const campos = [...container.querySelectorAll("[name]")].map((c) => c.getAttribute("name"));
     expect(campos).toContain("tema");
     campos.forEach((campo) => expect(registrados).toContain(`name="${campo}"`));
+  });
+
+  it("registers an email subject with Netlify, without its [Netlify] prefix", () => {
+    const registrado = new DOMParser().parseFromString(readFileSync("public/contact-form.html", "utf8"), "text/html");
+    const asunto = registrado.querySelector('form[name="contacto"] input[name="subject"]');
+    expect(asunto.getAttribute("value")).toBe("Nuevo mensaje desde la página web");
+    expect(asunto.hasAttribute("data-remove-prefix")).toBe(true);
   });
 });

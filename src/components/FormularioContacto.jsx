@@ -37,6 +37,8 @@ const FormularioContacto = ({ conTema = false }) => {
   const enviar = async (evento) => {
     evento.preventDefault();
     const datos = new FormData(evento.currentTarget);
+    // Asunto del correo, con el nombre para distinguir un mensaje de otro.
+    datos.set("subject", `Nuevo mensaje de ${datos.get("nombre").trim()} desde la página web`);
     setEstado("enviando");
     try {
       const respuesta = await fetch("/", {
