@@ -43,6 +43,26 @@ describe("FormularioContacto", () => {
     expect(screen.getByLabelText("Tu nombre")).toHaveValue("Ana");
   });
 
+  it("keeps only digits in the phone, typed or pasted", async () => {
+    const user = userEvent.setup();
+    render(<FormularioContacto />, { wrapper: MemoryRouter });
+    const campo = screen.getByLabelText("Tu WhatsApp");
+    await user.type(campo, "668abc-123 45.67#");
+    expect(campo).toHaveValue("6681234567");
+    await user.clear(campo);
+    await user.paste("+52 (668) 236-1072");
+    expect(campo).toHaveValue("526682361072");
+  });
+
+  it("does not move the cursor when a letter is typed in the middle", async () => {
+    const user = userEvent.setup();
+    render(<FormularioContacto />, { wrapper: MemoryRouter });
+    const campo = screen.getByLabelText("Tu WhatsApp");
+    await user.type(campo, "6681234567");
+    await user.type(campo, "x9", { initialSelectionStart: 3, initialSelectionEnd: 3 });
+    expect(campo).toHaveValue("66891234567");
+  });
+
   it("only sends fields that contact-form.html registers with Netlify", () => {
     const { container } = render(<FormularioContacto conTema />, { wrapper: MemoryRouter });
     const registrados = readFileSync("public/contact-form.html", "utf8");

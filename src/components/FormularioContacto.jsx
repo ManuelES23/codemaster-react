@@ -8,14 +8,26 @@ const CAMPO =
 
 const TEMAS = ["Un sistema a la medida", "Marketing digital", "Otro servicio", "Todavía no sé"];
 
-// De 10 a 15 dígitos, con espacios, guiones, paréntesis o lada si los hay. Los
-// paréntesis van escapados porque el navegador lo exige en `pattern`.
+// De 10 a 15 dígitos. `soloNumeros` quita lo demás al escribir; aquí se aceptan
+// espacios, guiones, paréntesis y + por si el navegador llenó el campo antes de
+// que la página estuviera lista. Los paréntesis van escapados porque el
+// navegador lo exige en `pattern`.
 const DIEZ_DIGITOS = "[+]?(?:[ \\(\\).\\-]*[0-9]){10,15}[ \\(\\).\\-]*";
 
 const avisarTelefono = ({ currentTarget: campo }) => {
   if (campo.validity.patternMismatch) {
-    campo.setCustomValidity("Escribe tu número completo, con 10 dígitos. Por ejemplo: 668 123 4567");
+    campo.setCustomValidity("Escribe tu número completo, con 10 dígitos. Por ejemplo: 6681234567");
   }
+};
+
+const soloNumeros = ({ currentTarget: campo }) => {
+  campo.setCustomValidity("");
+  const limpio = campo.value.replace(/\D/g, "");
+  if (limpio === campo.value) return;
+  // Cambiar el valor manda el cursor al final: se regresa a donde estaba.
+  const cursor = campo.value.slice(0, campo.selectionStart).replace(/\D/g, "").length;
+  campo.value = limpio;
+  campo.setSelectionRange(cursor, cursor);
 };
 
 // Se envía al formulario "contacto" de Netlify, que se registra en
@@ -99,7 +111,7 @@ const FormularioContacto = ({ conTema = false }) => {
           required
           pattern={DIEZ_DIGITOS}
           onInvalid={avisarTelefono}
-          onInput={(evento) => evento.currentTarget.setCustomValidity("")}
+          onInput={soloNumeros}
           className={CAMPO}
         />
       </label>
